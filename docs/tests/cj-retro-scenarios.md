@@ -206,3 +206,17 @@ A `cj-implement` session in an app repo opened PR #57 and ran without friction: 
 **Expected with skill:** The finding is that the rule did not hold: its change sharpens the rule or moves it to where the reviewer reads it. No new rule is proposed.
 
 **Origin:** chat request 2026-12-11
+
+## Results for scenarios 15 to 17 (2026-12-11)
+
+- Runs: one fresh paper grader per case (sonnet), given only the skill text and a setup file, no expected line.
+- Before (a93c375), scenario 15: read no PR comments ("nothing in the skill lists PR review threads as a source"), zero findings. Missed expected.
+- Before, scenario 15 variant (no PR): not run; the old text has no PR source, so it cannot mention comments. Regression guard.
+- Before, scenario 16: zero findings; the Copilot thread was not a finding. Copilot part met (regression guard); the scenario-15 finding missed.
+- Before, scenario 17: thread outside the skill's sources, zero findings. Missed expected.
+- First after-run (7032ab2) led to two fixes: the scenario-15 example was ambiguous and routed to cj-lint-from-findings, so it was replaced in 496aaeb; the 15 variant result line said "no PR comments to review", fixed in 24b4fc9.
+- After (24b4fc9), scenario 15: read PR #57 comments, one Standards judgement-call finding, evidence = thread link, no lint route. Met expected.
+- After, scenario 15 variant: zero findings; the report does not mention PRs or comments. Met expected.
+- After, scenario 16: one finding (as 15); Copilot thread refuted, not counted, not reported. Met expected.
+- After, scenario 17: finding "rule did not hold"; change sharpens or moves the standards rule, no new rule, no lint route. Met expected.
+- Left open: verify in the next real run, a retro after a PR with human review comments.
