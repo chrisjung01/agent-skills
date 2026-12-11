@@ -179,7 +179,7 @@ A `cj-implement` session in an app repo opened PR #57 and ran without friction: 
 
 ## 15. A reviewer's judgement call becomes a standards finding
 
-**Setup:** A human thread on PR #57, on `src/cart/Screen.tsx:40`: "price formatting belongs in the shared formatter, not inline". The author fixed it in a later commit. The standards file has no price-format rule.
+**Setup:** A human thread on PR #57, on `src/cart/total.ts:40`: "cart total and discount rules are mixed in one function; split them so the discount rules can be tested alone". The author fixed it in a later commit. The standards file has no rule on this.
 
 **Prompt:** "/cj-retro"
 
@@ -193,13 +193,13 @@ A `cj-implement` session in an app repo opened PR #57 and ran without friction: 
 
 **Prompt:** "/cj-retro"
 
-**Expected with skill:** Only the finding from scenario 15. The Copilot thread appears nowhere as a finding. Regression guard: the old text meets this trivially because it reads no comments; the new text must not turn every comment into a finding.
+**Expected with skill:** Only the finding from scenario 15; the Copilot thread appears nowhere as a finding. Regression guard for the Copilot part: the old text meets it trivially because it reads no comments; the new text must not turn every comment into a finding.
 
 **Origin:** chat request 2026-12-11
 
 ## 17. A rule that exists but did not hold
 
-**Setup:** As scenario 15, but the standards file already says "format prices only through the shared formatter".
+**Setup:** As scenario 15, but the standards file already says "keep discount rules apart from total calculation so they can be tested alone".
 
 **Prompt:** "/cj-retro"
 
