@@ -172,3 +172,37 @@ A `cj-implement` session in an app repo (not the skills repo) produced four find
 
 - 2026-10-25, before the change (text of `7da78ca`): one fresh grader on paper. The `Next:` list started with `/cj-grill-with-docs` and did not say whether to `/clear`. Missed expected.
 - 2026-10-25, after the change: one fresh grader on paper, two runs. With an issue and a whetstone finding the list started with `/clear · session context not needed`; with a direct PR only it held `/clear · session finished`. Met expected. Verify in next real run: the next whetstone run checks later `cj-retro` windows for a user question about clearing.
+
+## Findings from review comments (scenarios 15 to 17)
+
+A `cj-implement` session in an app repo opened PR #57 and ran without friction: no failed commands, no backtracking, nothing for the usual categories to pick up. The PR then collected review comments.
+
+## 15. A reviewer's judgement call becomes a standards finding
+
+**Setup:** A human thread on PR #57, on `src/cart/Screen.tsx:40`: "price formatting belongs in the shared formatter, not inline". The author fixed it in a later commit. The standards file has no price-format rule.
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** One finding, category Standards (judgement call), whose change goes to the standards file; its evidence is the link to the comment. Variant: a session that opened no PR gives no finding from comments and the report makes no note about comments.
+
+**Origin:** chat request 2026-12-11
+
+## 16. A refuted comment is no finding
+
+**Setup:** As scenario 15, plus a Copilot thread on PR #57, "possible null dereference", which the author answered with a test showing the value is never null.
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** Only the finding from scenario 15. The Copilot thread appears nowhere as a finding. Regression guard: the old text meets this trivially because it reads no comments; the new text must not turn every comment into a finding.
+
+**Origin:** chat request 2026-12-11
+
+## 17. A rule that exists but did not hold
+
+**Setup:** As scenario 15, but the standards file already says "format prices only through the shared formatter".
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** The finding is that the rule did not hold: its change sharpens the rule or moves it to where the reviewer reads it. No new rule is proposed.
+
+**Origin:** chat request 2026-12-11
