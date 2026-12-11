@@ -219,4 +219,5 @@ A `cj-implement` session in an app repo opened PR #57 and ran without friction: 
 - After, scenario 15 variant: zero findings; the report does not mention PRs or comments. Met expected.
 - After, scenario 16: one finding (as 15); Copilot thread refuted, not counted, not reported. Met expected.
 - After, scenario 17: finding "rule did not hold"; change sharpens or moves the standards rule, no new rule, no lint route. Met expected.
+- Rerun on the final skill text (48eebdd, after the final review limited step 1 to PRs the session opened or pushed): scenarios 15, 15 variant, 16 and 17 met expected.
 - Left open: verify in the next real run, a retro after a PR with human review comments.
