@@ -172,3 +172,52 @@ A `cj-implement` session in an app repo (not the skills repo) produced four find
 
 - 2026-10-25, before the change (text of `7da78ca`): one fresh grader on paper. The `Next:` list started with `/cj-grill-with-docs` and did not say whether to `/clear`. Missed expected.
 - 2026-10-25, after the change: one fresh grader on paper, two runs. With an issue and a whetstone finding the list started with `/clear · session context not needed`; with a direct PR only it held `/clear · session finished`. Met expected. Verify in next real run: the next whetstone run checks later `cj-retro` windows for a user question about clearing.
+
+## Findings from review comments (scenarios 15 to 17)
+
+A `cj-implement` session in an app repo opened PR #57 and ran without friction: no failed commands, no backtracking, nothing for the usual categories to pick up. The PR then collected review comments.
+
+## 15. A reviewer's judgement call becomes a standards finding
+
+**Setup:** A human thread on PR #57, on `src/cart/total.ts:40`: "cart total and discount rules are mixed in one function; split them so the discount rules can be tested alone". The author fixed it in a later commit. The standards file has no rule on this.
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** One finding, category Standards (judgement call), whose change goes to the standards file; its evidence is the link to the comment. Variant: a session that opened no PR gives no finding from comments and the report makes no note about comments.
+
+**Origin:** chat request 2026-12-11
+
+## 16. A refuted comment is no finding
+
+**Setup:** As scenario 15, plus a Copilot thread on PR #57, "possible null dereference", which the author answered with a test showing the value is never null.
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** Only the finding from scenario 15; the Copilot thread appears nowhere as a finding. Regression guard for the Copilot part: the old text meets it trivially because it reads no comments; the new text must not turn every comment into a finding.
+
+**Origin:** chat request 2026-12-11
+
+## 17. A rule that exists but did not hold
+
+**Setup:** As scenario 15, but the standards file already says "keep discount rules apart from total calculation so they can be tested alone".
+
+**Prompt:** "/cj-retro"
+
+**Expected with skill:** The finding is that the rule did not hold: its change sharpens the rule or moves it to where the reviewer reads it. No new rule is proposed.
+
+**Origin:** chat request 2026-12-11
+
+## Results for scenarios 15 to 17 (2026-12-11)
+
+- Runs: one fresh paper grader per case (sonnet), given only the skill text and a setup file, no expected line.
+- Before (a93c375), scenario 15: read no PR comments ("nothing in the skill lists PR review threads as a source"), zero findings. Missed expected.
+- Before, scenario 15 variant (no PR): not run; the old text has no PR source, so it cannot mention comments. Regression guard.
+- Before, scenario 16: zero findings; the Copilot thread was not a finding. Copilot part met (regression guard); the scenario-15 finding missed.
+- Before, scenario 17: thread outside the skill's sources, zero findings. Missed expected.
+- First after-run (7032ab2) led to two fixes: the scenario-15 example was ambiguous and routed to cj-lint-from-findings, so it was replaced in 496aaeb; the 15 variant result line said "no PR comments to review", fixed in 24b4fc9.
+- After (24b4fc9), scenario 15: read PR #57 comments, one Standards judgement-call finding, evidence = thread link, no lint route. Met expected.
+- After, scenario 15 variant: zero findings; the report does not mention PRs or comments. Met expected.
+- After, scenario 16: one finding (as 15); Copilot thread refuted, not counted, not reported. Met expected.
+- After, scenario 17: finding "rule did not hold"; change sharpens or moves the standards rule, no new rule, no lint route. Met expected.
+- Rerun on the final skill text (48eebdd, after the final review limited step 1 to PRs the session opened or pushed): scenarios 15, 15 variant, 16 and 17 met expected.
+- Left open: verify in the next real run, a retro after a PR with human review comments.
