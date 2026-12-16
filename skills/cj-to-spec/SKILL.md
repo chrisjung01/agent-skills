@@ -44,6 +44,6 @@ Done when the spec is posted, its link is in the reply, and the reply ends with 
 
 ## Changing a posted spec
 
-The approved sections (problem, acceptance criteria, out of scope, the Acceptance line) change only with the user's yes; then edit the spec comment, the summary along with the problem or goal it repeats, keeping the comment's shape (a spec posted without the collapsed block stays without it), and add a one-line comment below it saying what changed. Technical deviations during implementation never edit the spec; they are separate comments (see `cj-implement`).
+The approved sections (problem, acceptance criteria, out of scope, the Acceptance line) change only with the user's yes; then edit the spec comment, the summary along with the problem or goal it repeats, keeping the comment's shape (a spec posted without the collapsed block stays without it), and add a short comment below it saying what changed. Technical deviations during implementation never edit the spec; they are separate comments (see `cj-implement`).
 
 Before approving a revision, run the checks of SPEC.md again for every new or changed decision.
