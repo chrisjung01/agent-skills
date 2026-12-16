@@ -18,6 +18,11 @@ An answer that hands the decision back ("whatever you think is best", "you decid
 
 ## Facts are your job, decisions are the user's
 
+Two kinds of decision reach the user in two ways:
+
+- **A question of its own:** it changes what a person using the product sees or can do, data, money, security, the scope, or who does what by hand, or it is hard to reverse. Every single case of this kind is asked.
+- **A numbered proposal in the closing summary:** everything else, such as where a test sits, which class holds a check, names, labels, the order of tickets. Decide it yourself, mark it `proposed`, and ask no question; the user's confirmation covers it, and a number with a change changes it.
+
 Anything the code, the docs or a tool can answer, look up yourself; dispatch a subagent with a fresh context window, never a fork of this conversation, for a longer search and keep asking the questions that do not depend on it. Put only decisions to the user. When the user's wording conflicts with the project's glossary or a recorded decision (ADR, agreement), name the conflict in the question.
 
 ## Done when

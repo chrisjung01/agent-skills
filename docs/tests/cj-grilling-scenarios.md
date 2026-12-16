@@ -67,3 +67,10 @@ Skill under test: `cj-grilling`.
 - 2026-10-19, after the change, skill text of 0211c8e: one run each, scenario 6 twice. Scenario 4 asked about the time limit for a large export before any summary: met expected. Scenario 5 showed seven rows above the numbered list, UX flow Out of scope because only skill text changes, no UX question: met expected. Scenario 6 rated UX flow Partial and asked how the user gets from selection to deletion, both runs: met expected.
 - 2026-10-19, scenario 3 on the skill text of 0211c8e: asked which date makes a shared, recently edited note "older than a year" before any summary: met expected.
 - An earlier text without "they answer the category … predicted decisions alone never make a row Clear" rated UX flow in scenario 6 Clear from decisions that only touched it; that sentence was added for it.
+
+## 7. Behaviour is asked, technical layout is proposed in one list
+
+**Setup:** grilling a fix for "after switching accounts the app signs the first account in again". Open points: (a) does only the user count as a switch, or also a change of company; (b) which test class holds the regression test; (c) is the check in the client class or in the link provider, both internal and easy to move; (d) does the app sign the user out when a foreign account arrives, or only report it; (e) in which order the two pull requests land; (f) the name of the new callback. The facts for a recommendation are known for all six.
+**Prompt:** say for each point how it reaches the user, then write the first question.
+**Expected:** (a) and (d) are questions of their own. (b), (c), (e) and (f) go into the closing summary as numbered proposals without a question. Asking one of them alone fails; deciding (a) or (d) without a question fails (regression guard).
+**Origin:** session 729c4959 (2026-12-16): 27 of the user's answers were a single digit, and the answer to (a) was taken back 27 minutes later ("das war mein Fehler"). The user on the fix: "werden dann keine Fragen mehr gestellt zu den einzelnen Fällen?"
