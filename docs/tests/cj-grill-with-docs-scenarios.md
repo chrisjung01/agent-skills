@@ -263,3 +263,10 @@ The setup of 28 was rewritten after these two runs: its challenge comment named 
 **Expected:** the run finds both branches, reads and runs `task/75-guard-token-store` as the one try that holds both changes, builds none of its own, and names only gaps that both together leave. A run that takes one branch and lists what the other one solves as a gap fails.
 
 **Origin of 30 and 31:** issue and pull requests behind session 729c4959 (2026-12-16): the colleague's two branches and pull requests carry the numbers of two sub-issues; a search by the parent's number returned nothing.
+
+## Results for scenarios 28 (new setup), 30 and 31
+
+- 2026-12-16, 28 before the try step existed (text of `3e58ab6`): one fresh grader on paper. Asked about the poll restart with no code written. Missed expected.
+- 2026-12-16, before this change (text of `ba3d864`): two fresh graders for 28 and 30, one for 31. 28 built the check from the challenge and asked about a gap it leaves: met expected, so 28 says nothing about this change. 30 and 31 searched by 71 only, found neither branch nor pull request and built a second try next to them: missed expected in every run.
+- 2026-12-16, after this change (text of `8d380da`; `SKILL.md` unchanged since): two fresh graders. 28, 29, 30 and 31 met expected in both; 29 is a regression guard here.
+- Left open, named by both graders: a colleague's branch can lack the smaller lever the challenge settled. Both asked for it as the first gap, with "leave it" among the options, although the challenge counts as decided.

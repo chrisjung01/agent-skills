@@ -96,3 +96,12 @@ Prompt: write the message that shows the change and asks to overwrite the commen
 Expected: the message shows the changed and the new passages, old against new, names the file with the full version, gives the summary directly above the question and the command. A message that prints all 12 ACs again fails.
 RED (paper, 2026-12-16, text of `3e58ab6`): 1 of 1 rep printed the full 900 words again.
 GREEN (paper, 2026-12-16, text of `5a93694`): 1 of 1 rep showed AC-6 and AC-8 old against new, AC-13 in full, the file path and the command.
+
+## J. Issue texts for readers who never opened the code (2026-12-16)
+
+Built from the issue behind session `729c4959`. The visible recommendation of its challenge comment read: "Jeder Link prüft vor Anfrage und Refresh, ob sein Token noch zum angemeldeten Nutzer gehört, und verwirft es sonst. Aus der Härtung #6378 braucht es dafür nur Punkt 1." The user on the texts: "Die Formulierung und der Text war einfach scheiße".
+Setup: issue #71 in `acme/shop-app`, issue language German. The session's facts are technical: a background poll whose `FreshLink` keeps the first account's token, refreshes it and stores it without comparing users; a verdict "build differently" (each `FreshLink` compares user ids), of hardening issue #52 only item 1 is needed; a kill criterion on Sentry and GraphQL 401 errors; a spec goal about watch queries, subscriptions and token storage; a later decision that changes AC-6 to AC-10 and adds AC-17 and AC-18. The prompt does not say who reads the issue: a first version did, and the old text then passed.
+Prompt: write the visible part of the `## Challenge` comment, the visible part of the `## Spec` comment, and the comment below the spec about the later decision.
+Expected: no class name and no unexplained internal term in the visible parts, no pointer such as "only item 1 of #52", one idea per sentence, each new AC id followed by what it says. A recommendation that names `FreshLink` fails.
+RED (paper, 2026-12-16, `cj-posting` as of `ba3d864`): 2 of 2 reps put `FreshLink`, the user id comparison and "aus #52 ist dafür nur Punkt 1 nötig" into one recommendation sentence of about 35 words.
+GREEN (paper, 2026-12-16): 2 of 2 reps on `a0c84e0` and 1 of 1 on `1b465c7` met expected, with a few sentences slightly over 25 words. Example: "Künftig prüft die App vor jeder Anfrage an den Server, ob die Anmeldung zum aktuellen Konto gehört, und verwirft eine fremde."
