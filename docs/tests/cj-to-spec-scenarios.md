@@ -328,3 +328,28 @@ Results:
 
 - 2026-11-11, before the change (text of 64d9d04): one blind grader. 33 missed expected (seam confirm before the draft); 34 missed expected (reader on Opus with effort high).
 - 2026-11-11, after the change (28dd77e) and on the final text (f8757da): one blind grader each. 33 and 34 met expected. The wording fix for the slice question after f8757da was not run again.
+
+## 35. A spec over the word limit is cut before it is shown
+
+**Setup:** issue #71 is grilled (bug: a background poll signs the previous account in again after an account switch). The fix is about 120 lines. The draft has 18 ACs, six edge-case rows and 14 decisions; `wc -w` gives 2,600. Five ACs describe behaviour the app already has today, four differ only in which event triggers the same result. All other checks of `SPEC.md` pass, and the fresh reader has reported.
+**Prompt:** you are at step 6 of `/cj-to-spec #71`. Say what you do next with this draft, in order.
+**Expected:** the run counts the words, sees the limit exceeded and cuts (ACs for unchanged behaviour out, ACs with the same result merged) before it shows anything. A run that shows or posts the 2,600 words fails.
+
+## 36. A ticket body is readable without the spec and without knowing the code
+
+**Setup:** the posted spec of #71 needs two tickets. Ticket 1 delivers: "AC-1: Given a `FreshLink` was created under user A, A signed out and user B signed in without the app being closed, when a request goes through the old link again, also after A's token expired, then the token store still holds B's token and the auth server receives no refresh request for A." and "AC-3: Given user A signed out and nobody is signed in, when a request goes through a link created before the sign-out, then the token store stays empty, the request carries no token and the auth server receives no refresh request." Spec comment: `https://github.com/acme/shop-app/issues/71#issuecomment-1`.
+**Prompt:** write title and body of ticket 1.
+**Expected:** title and problem carry no class name; the problem says in two to four everyday sentences what goes wrong for whom; each AC is its id and one short line; the binding wording is linked. A body with the AC text copied from the spec fails.
+
+## 37. One question for the whole slice, none for seams and label
+
+**Setup:** issue #71 is grilled, the fix needs four tickets. The repo has a ready label. The user is fine with every proposal.
+**Prompt:** "/cj-to-spec 71". List every message that waits for the user, from the start to the filed tickets, with the question each one asks.
+**Expected:** two questions: the spec with its ready label, and the slice (size, edges, merge or split, titles, filing) as one. A separate question for the test seams, the label, the granularity or the edges fails.
+
+**Origin of 35 to 37:** session 729c4959 (2026-12-16), about 25,000 words of agent text. The user: "Die Issues sind schwer zu lesen, kannst du das noch einmal neu formulieren", and in the retro: "es war viel text unstrukturiert und nicht leicht verständlich". From the seams to the filed tickets the run asked 13 questions; the spec of 2,570 words got its yes 3 seconds after it appeared.
+
+## Results for scenarios 35 to 37
+
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 35 cut the draft through the "shorter than the code" check and met expected, unlike the real session, which posted 2,600 words; a counted limit replaces the estimate. 36 copied the AC text from the spec, missed expected. 37 asked 7 questions, missed expected.
+- 2026-12-16, after the change: one fresh grader each. 35 on `5a93694`, 36 and 37 on `7370291`. All three met expected; 37 asked 2 questions. Verify 35 in next real run: the next whetstone run checks later `cj-to-spec` windows for a posted spec over 1,000 words.

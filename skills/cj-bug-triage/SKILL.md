@@ -53,4 +53,9 @@ Impact tier (one reporter does not mean one affected user; tiers 1 and 2 are abo
 2. **Issue** on "Confirmed bug" or "UX finding": call the Skill tool with "cj-filing-issues" (File) with the presets in [ISSUE.md](ISSUE.md) and the relations found. The issue describes the problem; a reporter's proposed fix is a proposal. Never file on "Not enough data".
 3. **Close the chat loop** when the input came from or was alerted in the chat: a thread reply in the thread's language with the verdict in one sentence and the issue link, or the concrete questions on "Not enough data". Ask the user to mark the alert or thread done, except on "Not enough data", which stays open.
 
-Done when the report is given and every planned issue and reply is posted or explicitly not.
+Done when the report is given and every planned issue and reply is posted or explicitly not. With an issue filed, the last reply ends with the next step under a bold "Next:" (in the reply's language) as a numbered list, one command per line, each followed by ` · ` and its reason in a few words:
+
+1. `/clear` · the issue holds the facts, the analysis only fills the context
+2. `/cj-grill-with-docs <full issue link>` · settles how it gets fixed
+
+Before that reply, check that the issue holds every fact the fix needs; one that only stands in the chat goes into the issue first, through `cj-posting`.

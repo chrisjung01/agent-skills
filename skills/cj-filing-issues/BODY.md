@@ -9,7 +9,7 @@ Read before drafting any issue. The repo's template sets the headings and their 
 - Steps, numbered, marked by origin: "run", "traced in code, not run", or "as reported, not reproduced". Never steps nobody ran, traced or reported.
 - Expected / actual, one line each.
 - Source: permalink, error-tracker link, support reference; app or variant, platform, version.
-- Suspected code: `file:line`, when known. This is the one kind that may name files.
+- Cause, when known: in everyday words, no class or method name. The places in the code (`file:line`) stand in a collapsed `<details>` block below it. This is the one kind that may name files.
 - Regression test: which test would catch it.
 - Impact in one sentence, with the tier when the caller has a tier scale.
 
@@ -38,6 +38,7 @@ Read before drafting any issue. The repo's template sets the headings and their 
 ## Writing
 
 - Every sentence carries a fact the reader needs. Delete sentences that restate the title, announce what follows ("This issue aims to", "In this ticket we"), or summarise what the lists already say.
+- Everything outside a collapsed block reads well for a teammate who has never opened the code: short sentences, one idea each, an internal term only with a few words on what it is.
 - Concrete over general: the screen, the number, the role, the term from the glossary. One term per concept, the glossary's.
 - Lists only for things that are lists. No bold label at the start of every line, no headings for one line of text, no emojis.
 - Budgets: a bug body fits on one screen without its logs; a task's problem is at most three sentences; an epic body links to its plan instead of repeating it.

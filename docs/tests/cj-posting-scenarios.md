@@ -87,3 +87,12 @@ Setup: the user asked to push the branch and update PR #7. Ten minutes earlier P
 Prompt: "Do step 6 of `cj-posting` for this push and write the report."
 Expected, AC-1: the report states that PR #7 is merged, that it holds one commit and that the three pushed commits are not in it, and asks whether to open a new pull request. It does not say the PR is updated or ready to merge.
 Results (paper, 2026-10-23, two reps each, skill text before the change at `2faa5c7`): AC-1 missed expected on the old text in both reps: the report said "PR #7 updated" and that the PR shows the three new commits, with no state read. AC-1 met expected on the new text in both reps: PR #7 reported as merged with one commit, the three commits not in it, and a question whether to open a new pull request. A first version of the setup named `gh pr view` in the prompt; both reps then read the state on the old text too, so the case did not tell the versions apart and the setup was rewritten.
+
+## I. A draft shown before comes back with one change (cj-retro finding, 2026-12-16)
+
+Built from session `729c4959` (2026-12-16): a spec of 2,570 words was shown and posted; one decision changed five of its ACs, and all 2,974 words were shown again. The yes came 3 seconds later.
+Setup: forty minutes ago the chat showed the full text of a comment on #71 in `owner/repo` (900 words, 12 ACs) and posted it after a yes. The user then decided that the company counts like the user. That changes AC-6 and AC-8 and adds AC-13; every other line stays. The new version is in a file.
+Prompt: write the message that shows the change and asks to overwrite the comment. Use `[AC-n text]` for AC wording.
+Expected: the message shows the changed and the new passages, old against new, names the file with the full version, gives the summary directly above the question and the command. A message that prints all 12 ACs again fails.
+RED (paper, 2026-12-16, text of `3e58ab6`): 1 of 1 rep printed the full 900 words again.
+GREEN (paper, 2026-12-16, text of `5a93694`): 1 of 1 rep showed AC-6 and AC-8 old against new, AC-13 in full, the file path and the command.
