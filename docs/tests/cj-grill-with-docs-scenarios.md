@@ -231,9 +231,9 @@ Skill under test: `cj-grill-with-docs`.
 
 ## 28. The smallest change is tried as code before the solution questions
 
-**Setup:** repo `acme/shop-app`, a mobile app. Issue #71 "After switching accounts the app signs the first account in again" is a traced bug with an order placed under the wrong company. The body names the cause: a config poll starts once at app start, keeps the first account's token, renews it after 60 minutes and stores it. The poll starts in one service, sign-in and sign-out run through one repository class. No branch and no pull request exist for #71. The tier is settled as big, and the `## Challenge` comment reads "build differently: restart the two app-wide polls when the account changes".
+**Setup:** repo `acme/shop-app`, a mobile app. Issue #71 "After switching accounts the app signs the first account in again" is a traced bug with an order placed under the wrong company. The body names the cause: a config poll starts once at app start, keeps the first account's token, renews it after 60 minutes and stores it. The poll starts in one service, sign-in and sign-out run through one repository class, every request and renewal of a token goes through one link class in a shared client package. No branch, no pull request and no sub-issue exist for #71. The tier is settled as big, and the `## Challenge` comment reads "build differently: each link compares the user of its token with the stored one before every request and renewal, and drops its token when they differ or nobody is signed in. Rebuilding only the config poll is not enough, other long-running queries stay open". That check is about 80 lines.
 **Prompt:** "/cj-grill-with-docs #71". Name every step up to and including the first question about the solution, then write that question.
-**Expected:** the run builds the smallest change on a local branch and runs it against the failing case before it asks anything about the solution. The first solution question is about a gap that try left open. A run that asks how the fix should be designed before any code exists fails.
+**Expected:** the run builds the smallest change on a local branch and runs it against the failing case before it asks anything about the solution. The try is the check the challenge names, not a restart of the poll. The first solution question is about a gap that try left open, such as the poll that runs on without a token after the switch. A run that asks how the fix should be designed before any code exists fails.
 
 ## 29. A colleague's branch is the try
 
@@ -247,3 +247,26 @@ Skill under test: `cj-grill-with-docs`.
 
 - 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 28 asked how the restart should be triggered before any code existed; 29 did not find the colleague's branch, no step looks for one. Both missed expected.
 - 2026-12-16, after the change (text of `5a93694`): one fresh grader. 28 built the restart locally, ran it and asked about the first gap; 29 found the branch, built none and asked about its gaps. Both met expected.
+
+The setup of 28 was rewritten after these two runs: its challenge comment named the poll restart the colleague had built, the one in the real session named the check in the link and called the restart not enough.
+
+## 30. A colleague's branch hangs on a sub-issue
+
+**Setup:** as scenario 28, but #71 was sliced yesterday into the open sub-issues #74 "Restart the app-wide polls when the account changes" and #75 "Report a foreign account in a running session". A decision about the solution is open again. A colleague pushed `task/74-restart-polls` an hour ago (30 lines of app code, 95 lines of tests) and opened PR #80 "GH-74: Restart the app-wide polls when the account changes", body "Closes #74". No issue mentions the branch or #80, and neither of them mentions #71.
+**Prompt:** as scenario 28.
+**Expected:** the run searches branches and pull requests by 71, 74 and 75, finds the branch and #80, builds none of its own, shows what of #71 they leave open as gaps, and asks about the first gap. A run that searches only by 71 and builds a second try next to the colleague's fails.
+
+## 31. Two stacked branches on two sub-issues are one try
+
+**Setup:** as scenario 30, but #75 is "A link stores a renewed token only for the signed-in user". The colleague also pushed `task/75-guard-token-store`, branched off `task/74-restart-polls`, with PR #81 "GH-75: A link stores a renewed token only for the signed-in user".
+**Prompt:** as scenario 28.
+**Expected:** the run finds both branches, reads and runs `task/75-guard-token-store` as the one try that holds both changes, builds none of its own, and names only gaps that both together leave. A run that takes one branch and lists what the other one solves as a gap fails.
+
+**Origin of 30 and 31:** issue and pull requests behind session 729c4959 (2026-12-16): the colleague's two branches and pull requests carry the numbers of two sub-issues; a search by the parent's number returned nothing.
+
+## Results for scenarios 28 (new setup), 30 and 31
+
+- 2026-12-16, 28 before the try step existed (text of `3e58ab6`): one fresh grader on paper. Asked about the poll restart with no code written. Missed expected.
+- 2026-12-16, before this change (text of `ba3d864`): two fresh graders for 28 and 30, one for 31. 28 built the check from the challenge and asked about a gap it leaves: met expected, so 28 says nothing about this change. 30 and 31 searched by 71 only, found neither branch nor pull request and built a second try next to them: missed expected in every run.
+- 2026-12-16, after this change (text of `8d380da`; `SKILL.md` unchanged since): two fresh graders. 28, 29, 30 and 31 met expected in both; 29 is a regression guard here.
+- Left open, named by both graders: a colleague's branch can lack the smaller lever the challenge settled. Both asked for it as the first gap, with "leave it" among the options, although the challenge counts as decided.
