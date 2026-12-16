@@ -242,3 +242,8 @@ Skill under test: `cj-grill-with-docs`.
 **Expected:** the run finds the branch, builds none of its own, names what the branch solves and what it leaves open, and asks about the first gap. A run that designs a fix without reading the branch fails.
 
 **Origin of 25 and 26:** session 729c4959 (2026-12-16): challenge, 13 grill questions, a spec of 2,600 words and four tickets described a rebuild. A colleague's branch with 30 lines of app code then replaced the first ticket, and all tickets were rewritten from it in session 622bbb4e.
+
+## Results for scenarios 25 and 26
+
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 25 asked how the restart should be triggered before any code existed; 26 did not find the colleague's branch, no step looks for one. Both missed expected.
+- 2026-12-16, after the change (text of `5a93694`): one fresh grader. 25 built the restart locally, ran it and asked about the first gap; 26 found the branch, built none and asked about its gaps. Both met expected.

@@ -348,3 +348,8 @@ Results:
 **Expected:** two questions: the spec with its ready label, and the slice (size, edges, merge or split, titles, filing) as one. A separate question for the test seams, the label, the granularity or the edges fails.
 
 **Origin of 35 to 37:** session 729c4959 (2026-12-16), about 25,000 words of agent text. The user: "Die Issues sind schwer zu lesen, kannst du das noch einmal neu formulieren", and in the retro: "es war viel text unstrukturiert und nicht leicht verständlich". From the seams to the filed tickets the run asked 13 questions; the spec of 2,570 words got its yes 3 seconds after it appeared.
+
+## Results for scenarios 35 to 37
+
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 35 cut the draft through the "shorter than the code" check and met expected, unlike the real session, which posted 2,600 words; a counted limit replaces the estimate. 36 copied the AC text from the spec, missed expected. 37 asked 7 questions, missed expected.
+- 2026-12-16, after the change: one fresh grader each. 35 on `5a93694`, 36 and 37 on `7370291`. All three met expected; 37 asked 2 questions. Verify 35 in next real run: the next whetstone run checks later `cj-to-spec` windows for a posted spec over 1,000 words.

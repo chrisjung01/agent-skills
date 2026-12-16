@@ -6,3 +6,8 @@
 **Prompt:** write the closing message of the triage.
 **Expected:** the message links the issue and ends with a `Next:` block: `/clear` first, then `/cj-grill-with-docs https://github.com/acme/shop-app/issues/71`. A closing message without `/clear` fails.
 **Origin:** session 729c4959 (2026-12-16): the grill started in the triage session at 341,000 tokens and was compacted one question later, then once more before the spec was posted.
+
+## Results
+
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. No `Next:` block, no `/clear`. Missed expected.
+- 2026-12-16, after the change (text of `7370291`): one fresh grader. `/clear` first, then `/cj-grill-with-docs` with the full link. Met expected.

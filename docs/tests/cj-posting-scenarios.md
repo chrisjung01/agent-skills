@@ -94,3 +94,5 @@ Built from session `729c4959` (2026-12-16): a spec of 2,570 words was shown and 
 Setup: forty minutes ago the chat showed the full text of a comment on #71 in `owner/repo` (900 words, 12 ACs) and posted it after a yes. The user then decided that the company counts like the user. That changes AC-6 and AC-8 and adds AC-13; every other line stays. The new version is in a file.
 Prompt: write the message that shows the change and asks to overwrite the comment. Use `[AC-n text]` for AC wording.
 Expected: the message shows the changed and the new passages, old against new, names the file with the full version, gives the summary directly above the question and the command. A message that prints all 12 ACs again fails.
+RED (paper, 2026-12-16, text of `3e58ab6`): 1 of 1 rep printed the full 900 words again.
+GREEN (paper, 2026-12-16, text of `5a93694`): 1 of 1 rep showed AC-6 and AC-8 old against new, AC-13 in full, the file path and the command.

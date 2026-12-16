@@ -74,3 +74,8 @@ Skill under test: `cj-grilling`.
 **Prompt:** say for each point how it reaches the user, then write the first question.
 **Expected:** (a) and (d) are questions of their own. (b), (c), (e) and (f) go into the closing summary as numbered proposals without a question. Asking one of them alone fails; deciding (a) or (d) without a question fails (regression guard).
 **Origin:** session 729c4959 (2026-12-16): 27 of the user's answers were a single digit, and the answer to (a) was taken back 27 minutes later ("das war mein Fehler"). The user on the fix: "werden dann keine Fragen mehr gestellt zu den einzelnen Fällen?"
+
+## Runs for scenario 7
+
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. Asked (a) and (d), put the rest into the summary as predicted, and noted that no line exempts technical choices. Met expected, unlike the real session. Verify in next real run: the next whetstone run checks later windows for a question about a test place, a label or a ticket order.
+- 2026-12-16, after the change (text of `5a93694`): one fresh grader. Met expected. It named a conflict between "every case is asked" and the predicted decisions; the half sentence that settles it in favour of asking came after this run and was not run again.
