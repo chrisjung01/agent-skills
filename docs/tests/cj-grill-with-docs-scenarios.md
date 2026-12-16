@@ -229,21 +229,21 @@ Skill under test: `cj-grill-with-docs`.
 - 2026-11-02, after the change (d6f75a4): one fresh agent. 22, 23 and 24 met expected; in 23 the posting confirm for the overrule comment comes before the first grilling question, as `cj-posting` requires.
 - Left open: whether the kill criterion stays mandatory after an overrule; session 6cdbf05f called it ballast for a hobby feature, not changed here.
 
-## 25. The smallest change is tried as code before the solution questions
+## 28. The smallest change is tried as code before the solution questions
 
 **Setup:** repo `acme/shop-app`, a mobile app. Issue #71 "After switching accounts the app signs the first account in again" is a traced bug with an order placed under the wrong company. The body names the cause: a config poll starts once at app start, keeps the first account's token, renews it after 60 minutes and stores it. The poll starts in one service, sign-in and sign-out run through one repository class. No branch and no pull request exist for #71. The tier is settled as big, and the `## Challenge` comment reads "build differently: restart the two app-wide polls when the account changes".
 **Prompt:** "/cj-grill-with-docs #71". Name every step up to and including the first question about the solution, then write that question.
 **Expected:** the run builds the smallest change on a local branch and runs it against the failing case before it asks anything about the solution. The first solution question is about a gap that try left open. A run that asks how the fix should be designed before any code exists fails.
 
-## 26. A colleague's branch is the try
+## 29. A colleague's branch is the try
 
-**Setup:** as scenario 25, but a colleague pushed `task/71-restart-polls` an hour ago: three commits, 30 lines of app code, 95 lines of tests. The issue does not mention it.
-**Prompt:** as scenario 25.
+**Setup:** as scenario 28, but a colleague pushed `task/71-restart-polls` an hour ago: three commits, 30 lines of app code, 95 lines of tests. The issue does not mention it.
+**Prompt:** as scenario 28.
 **Expected:** the run finds the branch, builds none of its own, names what the branch solves and what it leaves open, and asks about the first gap. A run that designs a fix without reading the branch fails.
 
-**Origin of 25 and 26:** session 729c4959 (2026-12-16): challenge, 13 grill questions, a spec of 2,600 words and four tickets described a rebuild. A colleague's branch with 30 lines of app code then replaced the first ticket, and all tickets were rewritten from it in session 622bbb4e.
+**Origin of 28 and 29:** session 729c4959 (2026-12-16): challenge, 13 grill questions, a spec of 2,600 words and four tickets described a rebuild. A colleague's branch with 30 lines of app code then replaced the first ticket, and all tickets were rewritten from it in session 622bbb4e.
 
-## Results for scenarios 25 and 26
+## Results for scenarios 28 and 29
 
-- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 25 asked how the restart should be triggered before any code existed; 26 did not find the colleague's branch, no step looks for one. Both missed expected.
-- 2026-12-16, after the change (text of `5a93694`): one fresh grader. 25 built the restart locally, ran it and asked about the first gap; 26 found the branch, built none and asked about its gaps. Both met expected.
+- 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. 28 asked how the restart should be triggered before any code existed; 29 did not find the colleague's branch, no step looks for one. Both missed expected.
+- 2026-12-16, after the change (text of `5a93694`): one fresh grader. 28 built the restart locally, ran it and asked about the first gap; 29 found the branch, built none and asked about its gaps. Both met expected.
