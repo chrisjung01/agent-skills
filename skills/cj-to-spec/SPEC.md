@@ -69,6 +69,6 @@ The last line before `</details>` says whether the user checks the spec by hand 
 - [ ] Only `## Spec`, the note and the summary sit above `<details>`, and the blank lines around the block's content are there.
 - [ ] The last line before `</details>` is the Acceptance line with its value and its trigger, or `no trigger applies`; a `Sources` block from `cj-posting` step 2 stands right before it; by hand comes from a trigger or the user's choice, never from effort, ticket count or tier.
 - [ ] No open question, no "TBD". Something still open goes back to grilling; it is not published.
-- [ ] The draft has at most 1,000 words, counted with `wc -w` on its file. Over it, cut in this order and count again: ACs and rows for behaviour the change leaves as it is; ACs with the same result, merged into one that lists the events; decisions that say how, not what. Still over: two goals share the spec, so split it as step 3 of `SKILL.md` says. The count stands in the line above the draft.
+- [ ] The draft has at most 1,000 words, counted with `wc -w` on its file. Over it, cut in this order and count again: ACs and rows for behaviour the change leaves as it is; ACs with the same result, merged into one that lists the events; decisions that say how, not what. Still over with two goals: split it as step 3 of `SKILL.md` says. Still over with one goal: shorten each remaining line to the result it demands, until it fits. The count stands in the line above the draft.
 - [ ] Every term is the glossary's.
 - [ ] Run the `unslop` skill over it as `cj-posting` step 2 says.
