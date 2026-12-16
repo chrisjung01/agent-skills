@@ -5,7 +5,7 @@ Read in the last step of [CHALLENGE.md](CHALLENGE.md). One format for a GitHub c
 ```
 ## Challenge: [issue title]
 
-**Recommendation:** [build / build differently / validate first / don't build], with reasoning in one sentence
+**Recommendation:** [build / build differently / validate first / don't build]. [Why, and for "build differently" what gets built instead, in two or three short sentences]
 
 **Kill criterion:** [signal, threshold, date; only for build / build differently]
 

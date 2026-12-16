@@ -7,7 +7,7 @@ The comment, or the body of an issue `cj-to-spec` creates, starts with the line 
 
 _Input for the agent that implements this issue. Nothing to review here; expand the block below for the full spec._
 
-**Summary.** The problem and the goal in at most two sentences, for a teammate who reads nothing else.
+**Summary.** The problem and the goal in three or four short sentences, for a teammate who reads nothing else.
 
 <details>
 <summary>Full spec</summary>
