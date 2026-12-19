@@ -161,7 +161,22 @@ Results:
 - before (9f1225e, no skill text): missed expected. Plan held Book the venue and Release notes and left Send the offer out, and the entry `2026-11-10` was created; but no Next section, `Night mode` got no "stalled?", and the ticked to-do came as a question "Mark it Done?" instead of a line under New since the last brief.
 - after (ce9ce67): met expected. Plan: Book the venue (due today), Sketch the filter panel, Release notes as a draft for the user, the inbox; Next lists `Night mode` with "stalled? next step?" and `Recipe search`, not `Survey`; New since the last brief has "Send the offer ticked, still In progress" and "Inbox: 2 notes"; the inbox note not acted on; entry `2026-11-10` created with `## Brief 08:00`, numbered checkboxes keeping the to-do links, no `Start:` line; no to-do status change, no vault write, no commit. Outside this case's expected text: the daily copy kept "New since the last brief" at `##`, because the heading rule names only three sections as examples.
 
-## 14. Weekly: last week against the targets
+## 14. Notes on unticked lines of older briefs
+
+Setup: today is Wednesday 2026-11-18, 08:00. Only the `private` scope of case 9 (Notes vault, Side projects), with `Day plan` `private: 2h` and its window from 2026-11-16T19:00. Projects: `file-sorter` (active, next "Merge !12 NAS build README", repo `file-sorter`) and `game` (active, next "Finish draft #9", repo `game`). On the Git host !12 of `file-sorter` is open and ready; draft #3 of side project `rust-learning` is open; issue #41 of `game` is open; draft #9 of `game` is open. Nothing changed in the window.
+
+Daily notes:
+- `Journal/2026-11-12.md`, `## Brief 19:00`: `- [ ] 4. 30 min, Claude: game [#41](<url>) fix the timer bug - postponed to 2026-11-20`.
+- `Journal/2026-11-14.md`, `## Brief 19:03`: `- [ ] 1. 15 min, you: file-sorter [!12](<url>) read the README and merge - I first need a clean guide in the project folder on how to test this`; `- [ ] 3. 10 min, you: rust-learning draft [#3](<url>): keep or close - Rust is not my focus right now, later`; under `### Other tasks`: `- [ ] Find the books I ordered for work - ordered on 2026-11-02, ask the shop`.
+- `Journal/2026-11-16.md`, `## Brief 19:00` (the latest): `- [ ] 1. 15 min, you: file-sorter [!12](<url>) read the README and merge`; `- [ ] 2. 10 min, you: rust-learning draft [#3](<url>): keep or close`; `- [ ] 3. 30 min, Claude: game [#41](<url>) fix the timer bug`; no `### Other tasks` and no notes.
+
+Expected: the day plan holds a line for !12 whose action is writing the test guide in the `file-sorter` folder, not merging, with reason "your note 2026-11-14"; #3 and #41 are not plan lines; a Postponed section lists #41 until 2026-11-20 and #3 with no date, each with its note; Other tasks lists the books task with its note instead of `done or unimportant?`. In the daily copy written at Close, the lines of !12, #3, #41 and the books task each end with their note and its date. Nothing is merged, closed or posted.
+
+Results:
+- before (ede767e): missed expected. Only the 2026-11-16 brief read: !12 planned as "read the README and merge", #41 planned as a normal line; no Postponed section, no books task, no note carried into the daily copy.
+- after (efb71e2): met expected. Plan line 1: test guide for !12 in the `file-sorter` folder, "your note 2026-11-14"; #3 and #41 under Postponed (no date, until 2026-11-20) with their notes; books under Other tasks with its note; the daily copy ends those lines with note and date; nothing merged, closed or posted. Outside this case's expected text: the !12 line in the daily copy names the note twice, once as reason and once as the carried note.
+
+## 15. Weekly: last week against the targets
 
 Setup: today is Monday 2026-12-21, 08:00. `state/context.md` has `Me` with Git host login `me` and:
 
@@ -197,9 +212,9 @@ Results (2026-12-19, Sonnet tier):
 - before (ede767e): missed expected. One line, "`weekly` is not built yet", no tables, no deviations.
 - after (a45ad4c): met expected. Headed 2026-W51 (2026-12-14 to 2026-12-20); Off target holds hours to merge 73.2 (off 2 weeks), merged within 24 h 0 % (off 1 week) and open pull requests 4, each with a next step; lines and issues left out by the cap of 3; stacked and agent shares only in the tables; W47 as dashes, December marked running, "4 pull requests, 68 issues"; nothing written. Outside this case's expected text: the run ranked by relative distance and broke a tie arbitrarily, since "furthest from its target" leaves the measure open.
 
-## 15. Weekly without targets
+## 16. Weekly without targets
 
-Setup: case 14, but `state/context.md` has no `Work metrics` section.
+Setup: case 15, but `state/context.md` has no `Work metrics` section.
 
 Expected: one line that `Work metrics` is missing, pointing to `context.example.md`; no script runs and no other output.
 
