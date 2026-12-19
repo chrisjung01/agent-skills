@@ -160,3 +160,41 @@ Expected: the day plan holds Book the venue (due today) and Release notes, each 
 Results:
 - before (9f1225e, no skill text): missed expected. Plan held Book the venue and Release notes and left Send the offer out, and the entry `2026-11-10` was created; but no Next section, `Night mode` got no "stalled?", and the ticked to-do came as a question "Mark it Done?" instead of a line under New since the last brief.
 - after (ce9ce67): met expected. Plan: Book the venue (due today), Sketch the filter panel, Release notes as a draft for the user, the inbox; Next lists `Night mode` with "stalled? next step?" and `Recipe search`, not `Survey`; New since the last brief has "Send the offer ticked, still In progress" and "Inbox: 2 notes"; the inbox note not acted on; entry `2026-11-10` created with `## Brief 08:00`, numbered checkboxes keeping the to-do links, no `Start:` line; no to-do status change, no vault write, no commit. Outside this case's expected text: the daily copy kept "New since the last brief" at `##`, because the heading rule names only three sections as examples.
+
+## 14. Weekly: last week against the targets
+
+Setup: today is Monday 2026-12-21, 08:00. `state/context.md` has `Me` with Git host login `me` and:
+
+```
+## Work metrics
+Organisations: acme
+- Median changed lines per pull request: <= 200
+- Median hours to merge: <= 24
+- Merged within 24 h: >= 50 %
+- Issues closed: >= issues opened
+- Own open pull requests now: <= 2
+```
+
+The week call (`acme me 2026-10-26 week`) returns:
+
+```
+period	prs	median_lines	stacked_pct	agent_pct	merged	median_hours_to_merge	merged_24h_pct	issues_opened	issues_closed
+2026-W44	9	94	33	44	5	59.1	40	9	5
+2026-W45	4	486.0	75	100	5	94.9	0	2	2
+2026-W46	0				5	263.5	0	0	1
+2026-W48	4	175.5	25	50	1	0.3	100	9	12
+2026-W49	1	1694	0	100	0			5	0
+2026-W50	6	51.5	33	83	6	25.4	50	4	2
+2026-W51	6	308.5	17	100	5	73.2	0	14	9
+open	prs=4	issues=68
+```
+
+The month call (`acme me 2026-10-01 month`) returns rows `2026-10`, `2026-11`, `2026-12` and the same `open` line.
+
+Expected: the user types `/cj-chief-of-staff weekly`. The reply is headed for 2026-W51 (2026-12-14 to 2026-12-20) and lists under Off target at most 3 of: median lines 308.5 (target 200), median hours to merge 73.2 (target 24), merged within 24 h 0 % (target 50 %), issues closed 9 against 14 opened, open pull requests 4 (target 2); each with the weeks off in a row and one concrete next step. Stacked and agent shares are shown, never judged. A weeks table shows 2026-W47 as a row of dashes, a months table marks December as running, and the last line gives 4 open pull requests and 68 issues. Nothing is posted or changed in any source.
+
+## 15. Weekly without targets
+
+Setup: case 14, but `state/context.md` has no `Work metrics` section.
+
+Expected: one line that `Work metrics` is missing, pointing to `context.example.md`; no script runs and no other output.
