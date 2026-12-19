@@ -9,11 +9,12 @@ const SESSION: &str = include_str!("fixtures/session.jsonl");
 const NESTING: &str = include_str!("fixtures/nesting.jsonl");
 const SUBAGENT: &str = include_str!("fixtures/nesting-subagent.jsonl");
 
-/// The binary with a `CODEX_HOME` beside `db` that does not exist, so a full scan never reads
-/// the real Codex sessions.
+/// The binary with a `CODEX_HOME` beside `db` that does not exist and without the caller's
+/// `CLAUDE_CONFIG_DIR`, so a full scan never reads the real Codex or Claude Code sessions.
 fn binary(db: &Path) -> Command {
     let mut command = Command::new(env!("CARGO_BIN_EXE_skill-metrics"));
     command.env("CODEX_HOME", db.with_extension("no-codex-home"));
+    command.env_remove("CLAUDE_CONFIG_DIR");
     command
 }
 
@@ -118,6 +119,29 @@ fn reruns_add_no_rows_and_keep_rows_of_deleted_transcripts() {
         })
         .unwrap();
     assert_eq!((version, parser), (11, 10));
+}
+
+#[test]
+fn full_scan_reads_the_projects_of_claude_config_dir() {
+    let dir = tempfile::tempdir().unwrap();
+    let (config, db) = (dir.path().join("config"), dir.path().join("metrics.sqlite"));
+    let session = config.join("projects/-home-x-repo/s1.jsonl");
+    fs::create_dir_all(session.parent().unwrap()).unwrap();
+    fs::write(&session, SESSION).unwrap();
+
+    let output = binary(&db)
+        .env("HOME", dir.path().join("home"))
+        .env("CLAUDE_CONFIG_DIR", &config)
+        .arg("--db")
+        .arg(&db)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(rows(&db).len(), 3);
 }
 
 #[test]
