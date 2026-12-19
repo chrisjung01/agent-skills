@@ -38,7 +38,7 @@ Done when the PR is confirmed reviewable, the requirement source is named and `h
 
 - Every acceptance criterion: covered, partially covered, missing.
 - Every change in the diff: explained by the issue, or scope creep. Name scope creep as a finding and ask whether it belongs here.
-- PR template checklist (`issue-tracker`): an unticked box the diff makes relevant, without a reason, is a finding; a box the diff does not touch is not.
+- PR template checklist (`issue-tracker`): an unticked box the diff makes relevant, without a reason, is a finding (severity in phase 3); a box the diff does not touch is not.
 - End-to-end test claim: grep the end-to-end flows (`architecture`, all subfolders) for every removed line that holds a user-visible string or test selector. A hit means a flow breaks.
 
 Done when every criterion and every changed area has a status.
@@ -57,7 +57,7 @@ Done when every agreement was checked and local checks ran or were skipped with 
 
 ## Phase 3: findings and verdict
 
-Call the Skill tool with "cj-reviewing" for the severity scale only; the phase 2 lint and source lines stand in for its gather step. Sort findings into SPEC (phase 1), STANDARDS and CORRECTNESS (phase 2). An unticked relevant checklist item without a reason is medium. Low findings go into one batched comment, or none.
+Call the Skill tool with "cj-reviewing" for the severity scale only; the phase 2 lint and source lines stand in for its gather step. Sort findings into SPEC (phase 1), STANDARDS and CORRECTNESS (phase 2). An unticked relevant checklist item without a reason is low. When the box names an agreement the diff breaks (a feature toggle, tests), the broken agreement is a STANDARDS finding with a concrete suggestion instead. Low findings go into one batched comment, or none.
 
 Per finding: location, what goes wrong with the input that triggers it, suggestion. Check the trigger before writing it: follow the callers to where the effect shows, and read the repo's config before claiming anything about its setup. What you could not check is a question, not a finding. Location is `file:line`, the file that should contain something missing, or "PR body, checklist". A finding without a location is a hunch and stays out.
 
@@ -69,14 +69,15 @@ Per finding: location, what goes wrong with the input that triggers it, suggesti
 
 ## Phase 4: output and posting
 
-Run the `unslop` skill over items 1 to 4, item 4 as `cj-posting` step 2 says. Items 1 to 3 in the user's language, item 4 in the review language from `conventions`, else the language of the PR title:
+Run the `unslop` skill over items 1 to 5, item 5 as `cj-posting` step 2 says. Items 1 to 4 in the user's language, item 5 in the review language from `conventions`, else the language of the PR title:
 
 1. What the PR does and whether it matches the issue, in one or two lines.
-2. Findings by section, each with severity and your one-line take, in plain words: a code name the user may not know gets half a sentence on what it is. A command you hand the user says what it does and what it changes.
+2. Findings by section, each with severity, its location and your one-line take, in plain words: every term the user may not know gets half a sentence on what it is, whether a code name, a tool or test framework, an issue label (AC-7) or a term you made up. A location outside the diff says "not changed in this PR, missing here"; a claim from outside the code names its source. A command you hand the user says what it does and what it changes.
 3. The proposed verdict.
-4. Draft comments to the author, written as the user would write them (first person, their tone), each in a fenced `markdown` block ready to paste: one per finding, anchored to its location, plus a short summary for the review body. Zero findings: one sentence saying what you checked.
+4. How to test it yourself: the PR's own test steps (description, test-matrix comment) when it has them, else 2 to 5 steps naming the screen or command, the account or mock data needed, and what differs from `main`.
+5. Draft comments to the author, written as the user would write them (first person, their tone), matched to the user's recent review comments in this repo (COMMANDS.md): their length, a question where they would ask, behaviour in plain words instead of issue labels (AC-2). None in the repo: as short as the user writes in this chat. Each in a fenced `markdown` block ready to paste: one per finding, anchored to its location, plus a short summary for the review body. Zero findings: one sentence saying what you checked.
 
-For the chat summary in items 1 to 3: Write it scannable: the first line is the result or the decision needed. Be extremely concise. Sacrifice grammar for the sake of concision. Text others read keeps full sentences. One sentence per bullet, at most 25 words. A list has 3 to 5 items, never more than 7; a longer one splits under two headings or goes onto a page. Three or more items go one per line, never inside a sentence. No nested lists, and no tables unless this skill names one; code, log and command blocks and the `Next:` block keep their own shape. Bold only as a label at the start of a line, code font for paths and commands. Headings name the topic in the reader's terms, not generic labels like Scope or Process. No made-up abbreviations: write glossary terms out unless the glossary defines the abbreviation as the term; code identifiers, paths and issue or PR numbers stay. Before the first question to the user, call the Skill tool with `cj-asking` and ask as it says.
+For the chat summary in items 1 to 4: Write it scannable: the first line is the result or the decision needed. Be extremely concise. Sacrifice grammar for the sake of concision. Text others read keeps full sentences. One sentence per bullet, at most 25 words. A list has 3 to 5 items, never more than 7; a longer one splits under two headings or goes onto a page. Three or more items go one per line, never inside a sentence. No nested lists, and no tables unless this skill names one; code, log and command blocks and the `Next:` block keep their own shape. Bold only as a label at the start of a line, code font for paths and commands. Headings name the topic in the reader's terms, not generic labels like Scope or Process. No made-up abbreviations: write glossary terms out unless the glossary defines the abbreviation as the term; code identifiers, paths and issue or PR numbers stay. Before the first question to the user, call the Skill tool with `cj-asking` and ask as it says.
 
 Call the Skill tool with "cj-posting" before any outbound action. Ask one question at a time: first a yes/no question to post the findings, listed above it (a no that names findings posts exactly those), then the form as a choice question (a review with the summary as body, inline comments per finding, or both). Close by telling the user to click approve themselves if they agree, naming the reviewed commit.
 

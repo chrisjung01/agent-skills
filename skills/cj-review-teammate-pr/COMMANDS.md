@@ -36,6 +36,14 @@ git fetch origin pull/<n>/head && git worktree add --detach <scratchpad>/pr-<n> 
 git worktree remove --force <scratchpad>/pr-<n>
 ```
 
+## The user's own review comments (phase 4, item 5)
+
+The five latest inline review comments by the user in this repo, as a tone sample:
+
+```
+gh api "repos/<owner>/<name>/pulls/comments?sort=created&direction=desc&per_page=100" --jq '[.[] | select(.user.login == "<login>") | .body][:5]'
+```
+
 ## Posting (phase 4)
 
 Review with the summary as body:
