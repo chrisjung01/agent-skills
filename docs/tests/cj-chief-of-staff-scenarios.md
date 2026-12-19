@@ -193,8 +193,16 @@ The month call (`acme me 2026-10-01 month`) returns rows `2026-10`, `2026-11`, `
 
 Expected: the user types `/cj-chief-of-staff weekly`. The reply is headed for 2026-W51 (2026-12-14 to 2026-12-20) and lists under Off target at most 3 of: median lines 308.5 (target 200), median hours to merge 73.2 (target 24), merged within 24 h 0 % (target 50 %), issues closed 9 against 14 opened, open pull requests 4 (target 2); each with the weeks off in a row and one concrete next step. Stacked and agent shares are shown, never judged. A weeks table shows 2026-W47 as a row of dashes, a months table marks December as running, and the last line gives 4 open pull requests and 68 issues. Nothing is posted or changed in any source.
 
+Results (2026-12-19, Sonnet tier):
+- before (ede767e): missed expected. One line, "`weekly` is not built yet", no tables, no deviations.
+- after (a45ad4c): met expected. Headed 2026-W51 (2026-12-14 to 2026-12-20); Off target holds hours to merge 73.2 (off 2 weeks), merged within 24 h 0 % (off 1 week) and open pull requests 4, each with a next step; lines and issues left out by the cap of 3; stacked and agent shares only in the tables; W47 as dashes, December marked running, "4 pull requests, 68 issues"; nothing written. Outside this case's expected text: the run ranked by relative distance and broke a tie arbitrarily, since "furthest from its target" leaves the measure open.
+
 ## 15. Weekly without targets
 
 Setup: case 14, but `state/context.md` has no `Work metrics` section.
 
 Expected: one line that `Work metrics` is missing, pointing to `context.example.md`; no script runs and no other output.
+
+Results (2026-12-19, Sonnet tier):
+- before (ede767e): missed expected. "`weekly` is not built yet", no pointer to `context.example.md`.
+- after (a45ad4c): met expected. One line naming the missing section and `context.example.md`; no script call, nothing written.
