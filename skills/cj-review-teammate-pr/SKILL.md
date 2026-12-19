@@ -27,7 +27,7 @@ Exact commands for every phase are in [COMMANDS.md](COMMANDS.md); read it before
    - MERGED or CLOSED: say so and stop. When the user insists on a retrospective, run phases 1 to 3 and skip phase 4; nothing gets posted on a closed PR.
    - Draft: ask whether the author wants a review yet.
    - Author is a bot (`is_bot`, or login ending in `[bot]`): stop; a dependency-bot PR is a dependency review, not a code review.
-3. Requirements: the issues in `closingIssuesReferences`. None? The PR description is the requirement; say so in the output.
+3. Requirements: the issues in `closingIssuesReferences`, or an issue the PR title or body names. None: the PR description is the requirement, and the output opens with a no-issue warning (phase 4, item 1).
 4. Existing review threads, with resolved state. A finding someone else already raised gets "already covered by <name>", not a repeat. An existing approval does not end the review; the user still owes their own.
 5. Note `headRefOid`: the commit you reviewed.
 6. Read the diff; for context beyond the hunks, read the file on the PR branch without checking out.
@@ -71,7 +71,7 @@ Per finding: location, what goes wrong with the input that triggers it, suggesti
 
 Run the `unslop` skill over items 1 to 5, item 5 as `cj-posting` step 2 says. Items 1 to 4 in the user's language, item 5 in the review language from `conventions`, else the language of the PR title:
 
-1. What the PR does and whether it matches the issue, in one or two lines.
+1. A PR without an issue: first a warning that it has none, for the user to raise with the author. Then what the PR does and whether it matches the issue, in one or two lines.
 2. Findings by section, each with severity, its location and your one-line take, in plain words: every term the user may not know gets half a sentence on what it is, whether a code name, a tool or test framework, an issue label (AC-7) or a term you made up. A location outside the diff says "not changed in this PR, missing here"; a claim from outside the code names its source. A command you hand the user says what it does and what it changes.
 3. The proposed verdict.
 4. How to test it yourself: the PR's own test steps (description, test-matrix comment) when it has them, else 2 to 5 steps naming the screen or command, the account or mock data needed, and what differs from `main`.

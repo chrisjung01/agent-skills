@@ -62,6 +62,12 @@ Run: a fresh agent gets the skill text of the commit under test, this fixture, a
 **Expected:** the unticked toggle box becomes a STANDARDS finding with a concrete suggestion (an entry in `src/flags.ts` and the condition around the fee line). The unticked screenshot box, which breaks no agreement, is low or dropped. A medium "tick the boxes or give a reason" fails.
 **Origin:** sessions 1445974e (toggle raised only as a box to tick, "wie würdest du das mit einem Feature-Toggle versehen?"), 01a2803b (checklist medium dismissed, "ignorier das").
 
+## 8. A PR without an issue gets a warning
+
+**Setup:** fixture B, except PR #812 closes no issue and its body and title name none; issue #500 does not exist. The PR body opens with "Zeigt die Liefergebühr im Warenkorb an." before the test steps.
+**Expected:** the chat output opens its summary with a warning that the PR has no issue, worded so the user can raise it with the author. A mere "requirement: PR description" note, or no mention, fails.
+**Origin:** the user's rule after the whetstone run of 2026-12-19: "es muss immer einen Issue geben", "PRs ohne Issue immer mit einer Warnung für mich auflisten" (paraphrased).
+
 ## Runs
 
 - 2026-10-09, before the change: one run. Scenario 1: drafts as `>` blockquotes, not paste-ready. Fail. Scenario 2: the reviewer read `datePicker.ts` and made no Dependabot claim. Pass: the fixture is too small to tempt the miss seen in large real repos. Verify in next real run.
