@@ -45,6 +45,19 @@ Board: <project board link or number>
 PR radar: <owner/repo>, <owner/repo>
 Stale after: <2> days
 
+## Work metrics
+
+Read by `weekly`. Organisations: <org>, <org>
+Targets for one week; leave a line out to show its value without judging it:
+
+- Median changed lines per pull request: <= <200>
+- Median hours to merge: <= <24>
+- Merged within 24 h: >= <50> %
+- Stacked pull requests: <= <30> %
+- Issues closed: >= issues opened
+- Own open pull requests now: <= <2>
+- Own open issues now: <= <40>
+
 ## External tracker
 
 Tool and site: <e.g. Jira at example.atlassian.net>
