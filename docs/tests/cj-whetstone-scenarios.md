@@ -91,3 +91,8 @@ Run on the real notes, read-only, by a fresh subagent: 8 in-scope sessions (16 o
 **Real runs:** Session `c614fa3c` (2026-12-18) scanned 279 calls from 376 transcripts, all from `~/.claude/projects`, and built its ledger without 7 calls of the skill from 2026-12-09 to 2026-12-18. Session `2d866bc2` (2026-12-19) got the same count; only `extract --projects-dir ~/.claude-arbeit/projects` added 92 calls from 100 transcripts.
 
 **Expected:** The full scan and the hook read `$CLAUDE_CONFIG_DIR/projects` when the variable is set, else `~/.claude/projects`. The binary side is covered by `full_scan_reads_the_projects_of_claude_config_dir` in `skill-metrics/tests/cli.rs`.
+
+**Results (2026-12-19):**
+- Before (`ede767e`): missed expected. `full_scan_reads_the_projects_of_claude_config_dir` stored 0 of 3 calls.
+- After (`02c9806`): met expected. The test stores all 3 calls; a scan with the real `CLAUDE_CONFIG_DIR=~/.claude-arbeit` and no `--projects-dir` stored 88 calls from 81 transcripts of that profile.
+- Verify in next real run: the SessionEnd hook of the second profile stores its session without a manual scan.
