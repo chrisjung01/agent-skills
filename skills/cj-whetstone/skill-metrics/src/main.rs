@@ -1,6 +1,7 @@
 //! Reads every Claude Code and Codex session transcript and upserts one row per skill call into
-//! SQLite, and holds whetstone's status per skill call. Codex sessions sit in `--codex-dir`,
-//! default `$CODEX_HOME/sessions` or `~/.codex/sessions`.
+//! SQLite, and holds whetstone's status per skill call. Claude Code sessions sit in
+//! `--projects-dir`, default `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects`; Codex
+//! sessions in `--codex-dir`, default `$CODEX_HOME/sessions` or `~/.codex/sessions`.
 //!
 //! Usage:
 //!   skill-metrics [extract] [--session <id>] [--projects-dir <dir>] [--codex-dir <dir>] [--db <file>]
@@ -109,7 +110,11 @@ fn run() -> Result<(), Box<dyn Error>> {
                 Err(format!("no projects folder at {}", path.display()).into())
             }
             Some(path) => Ok(path),
-            None => Ok(home()?.join(".claude/projects")),
+            None => Ok(match env::var("CLAUDE_CONFIG_DIR") {
+                Ok(config_dir) => PathBuf::from(config_dir),
+                Err(_) => home()?.join(".claude"),
+            }
+            .join("projects")),
         }
     };
     let codex_dir = || -> Result<PathBuf, Box<dyn Error>> {
