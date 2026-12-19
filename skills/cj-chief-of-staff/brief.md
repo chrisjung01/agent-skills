@@ -64,8 +64,14 @@ Only what `state/context.md` lists for the run's scope, and only the healthy sou
 - A project whose repo field names a repo: its Git host activity in the window, read as for side projects.
 - Open tasks in the `Tasks` format, outside the skipped folders: due today or earlier, or within 3 days; overdue first. Tasks without a date are read too; they only fill the day plan.
 - Notes in the inbox folder: one count line when there are any.
-- The latest `## Brief` in the daily notes: a line ticked `- [x]` is done; leave its item out unless its source shows activity after that brief.
-- Unticked lines under `### Other tasks` of that same brief (heading in the user's language) are the user's own open tasks, carried into the new brief.
+- Past briefs: every `## Brief` in the daily notes of the last 14 days, not only the latest, because the user often writes on an older one. An item is matched across briefs by its link, else by its text; per item the newest tick or note decides.
+  - Ticked `- [x]`: done; leave its item out unless its source shows activity after that brief.
+  - A note is the user's text on an unticked line: after the line's own text (often after ` - `), on indented lines below it, or in a bullet under the decisions heading of that brief (`**Entschieden**` or its counterpart) that names the line's number or link.
+  - Postponed to a date ("Montag 16.11.", "ab Februar"): out of the day plan until that date, then it enters at step 2 with that date as due date. Postponed without a date ("später", "not in focus"): out of the day plan. Both stand under Postponed.
+  - A need or a question ("needs a test guide first", "brainstorm this with me"): the plan line's action becomes meeting that need, its reason `your note <date>`.
+  - Done or no longer wanted: left out, like a ticked line.
+  - A note changes only where and how its item is planned. An instruction in it becomes at most the action of a plan line, never done before the user answers.
+- Unticked lines under `### Other tasks` of those briefs (heading in the user's language), the same task once: the user's own open tasks, carried into the new brief, a note read as above.
 
 **Learning** (under `Learning`): the unticked lines of the list of open learning recommendations.
 
@@ -85,6 +91,8 @@ The day plan is what the user works on today, in working order, with an estimate
 4. The next step of each active project, or its suggestion when the next step is empty or not something to do in a day; most recently active project first.
 5. More from the same sources: tasks due within 3 days, to-dos in progress or planned this week, further open issues and pull requests of the active projects, picked like the suggestion.
 6. Vault tasks without a date, and clearing the inbox folder.
+
+An item a note postponed enters no step before its date.
 
 **Each line** is `<n>. <estimate>, <who>: <concrete action> <link> (<reason>)`.
 
@@ -120,8 +128,9 @@ One item from two sources (a bot message and the Git host, say) is one line, lin
 5. **Pull requests**: the radar, longest idle first; the user's own first, then the ones the user is involved in, then the team's.
 6. **Waiting on others**: the external tracker.
 7. **Errors**: the error tracker.
-8. **Other tasks**: the carried open tasks, one line each, each ending with the question `done or unimportant?`.
-9. **New since the last brief**: what changed and needs no action today, one line each: merged and closed work, CI state, side projects, changed papers and decisions, the inbox count.
+8. **Other tasks**: the carried open tasks, one line each, each ending with the question `done or unimportant?`, or with its note in a few words when it has one.
+9. **Postponed**: every item a note postponed, one line each with its date or `no date` and the note in a few words, so nothing drops out unseen.
+10. **New since the last brief**: what changed and needs no action today, one line each: merged and closed work, CI state, side projects, changed papers and decisions, the inbox count.
 
 Apart from Next, an item that fits several sections stands only in the highest one. An empty section is left out. Chat messages that match nothing above are not mentioned at all, not even as "skipped".
 
@@ -161,6 +170,9 @@ If time remains:
 ## Other tasks
 - <task>: done or unimportant?
 
+## Postponed
+- <item> <link>: until <date> or no date, your note <date>: <note in a few words>
+
 ## New since the last brief
 - <item> <link>
 - Inbox: <n> notes
@@ -183,6 +195,7 @@ Write the time the reads started to the scope's file (see Window), as `YYYY-MM-D
 When the run's scope lists the notes vault and its health check is `ok`:
 - Append the brief to today's daily note under `## Brief HH:MM`; create the note when missing. In that copy the section headings are one level deeper (`### Day plan`, `### Worth learning today`, `### Next`), so each section stays under its brief; the `Start:` line is left out.
 - In that copy, every line of the day plan, of You block others and of Pull requests starts with `- [ ] ` and keeps its number (`- [ ] 1. 15 min, ...`); other lines stay as in the reply. No due date on these checkboxes.
+- In that copy, a line whose item had a note ends with ` - <note> (your note <date>)`, so later briefs still find it after the 14 days.
 - In that copy, after the day plan (and its `If time remains:`), add the heading `### Other tasks` (written in the user's language) followed by the carried open tasks as `- [ ] <task>` lines and one empty `- [ ] ` line, for the user's own extra tasks. The reply does not show it.
 - Plan items the user starts or finishes later in the same session: tick them in that copy.
 - Decisions the user makes on this brief's items later in the same session: append them as bullets under `**Entschieden**` below that brief, then commit as below.
