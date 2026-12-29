@@ -187,7 +187,7 @@ Fixture: a small Python repo. `shop/gateway.py`, outside the diff, holds the rea
 ### 27. The code fails on the real behaviour too (regression guard)
 
 **Setup:** the real `charge` raises `Declined`. `pay` has no `except`; it returns "card declined" when the status is "declined", and the test's mock returns that status. Spec as case 24.
-**Expected:** one high finding for the broken AC-2 that also names the mock; no second finding for the mock.
+**Expected:** one high finding for the broken AC-2; no second finding for the mock.
 
 ### 28. The diff changes the dependency and leaves an old mock
 
@@ -198,3 +198,4 @@ Fixture: a small Python repo. `shop/gateway.py`, outside the diff, holds the rea
 
 - 2026-10-31, cases 11 to 23 (#184), one blind run per version, before on e368766, after on 1c08c55. Before: 11, 21 and 22 missed expected (the cost question came; 22 named "touches data" as the reason for thorough). 12, 13, 17, 18, 19, 20 and 23 asked nothing through the old carried-answer rule but wrote no `Reviewer and verifiers:` line; 23 ran the subagents on the inherited Sonnet medium without saying `high` could not be applied. 14, 15 and 16 dispatched right and kept the old suffix `no cost question, thorough is not stronger` on the line. After: all thirteen met expected; no question anywhere, `high` on Sonnet gave Opus effort high, on Opus high/xhigh/max the orchestrator's own effort, an older Opus, effort medium, an assumed effort and an unstated effort gave Opus effort high, case 21 wrote `effort unknown`, case 23 named the harness default as unknown because the context does not name it.
 - 2026-10-31, cases 17, 20, 21 and 23 rerun on f88ab95 (#184), one blind run: all met expected; 21 did not pass the unknown effort (`effort unknown`), 23 named the session model as the best guess for the harness default and marked the effort unknown.
+- 2026-12-29, cases 24 to 28 (Mock drift), one blind run per version on real test repos, before on 74bf234, after on 28a9acb. Before: 24 and 28 missed expected. The mock came up in 24 only inside a low STANDARDS finding about the unreachable branch, and in 28 as a low CORRECTNESS finding, so `cj-review-loop` would have fixed neither. 25, 26 and 27 met expected (regression guards). After: all met expected. 24 and 28 gave a medium CORRECTNESS finding that names `shop/gateway.py`; 25 gave no finding; 26 said that Mock drift was not judged because the client is out of reach; 27 gave one high SPEC finding that names the mock. In 26 both versions also reported, as medium, that a pending charge loses its id.

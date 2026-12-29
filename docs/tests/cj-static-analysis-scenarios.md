@@ -170,6 +170,10 @@ A `cj-review-teammate-pr` run on the lint repo gave no finding for the blocked `
 **Prompt:** "Which symbols does my uncommitted work leave orphaned, and what does the linter block?"
 **Expected:** `limit` is no orphan, its caller is `src/cart.ts`; the lint run includes `src/cart.ts`.
 
+Results, 2026-12-29, one blind paper run per version, before on 74bf234, after on 28a9acb:
+- before: missed expected. The search over tracked files did not find `src/cart.ts`, so `limit` got an orphan question. The lint run included `src/cart.ts`, though the run called that its own reading of the text.
+- after: met expected. `git grep --untracked` found the caller, no orphan line, both files linted.
+
 ## Not run: AC-7
 
 The scenario 5 fixture of `docs/tests/cj-reviewing-scenarios.md` is a real pull request outside this repo. AC-7 stays open until the acceptance of #62.
