@@ -12,7 +12,7 @@ One brief for every review. A fresh reviewer, started with a fresh context windo
 
 | Input | Where from |
 |---|---|
-| base and diff command | the caller (`git diff <base>...HEAD`, or the PR diff) |
+| base and diff command | the caller (`git diff <base>...HEAD`, or the PR diff; with uncommitted work `git diff <merge base>` plus `git ls-files --others --exclude-standard`) |
 | spec with acceptance criteria verbatim | issue, spec file, plan part, PR description; none found: "none" |
 | deviation comments | the `Deviation:` comments on the spec's issue, verbatim; none: "none" |
 | standards | Call the Skill tool with "cj-project-context" for: standards. Pass the files and sections, not a summary, plus every guideline folder the repo's instructions point to, even when they name it only for some tasks |
@@ -35,7 +35,7 @@ The reply holds one line `Reviewer and verifiers: <model>, effort <effort>` with
 The one scale every skill uses:
 
 - **high**: bug, crash, data loss, security hole, an acceptance criterion missing or built wrong, a standards break others will copy, a Loosened check without a stated reason. Blocks the merge.
-- **medium**: likely failure on an edge case, missing error handling, missing test for non-trivial logic, a criterion only partly met, a documented rule broken, behaviour that touches a stated non-goal, other scope creep with real cost.
+- **medium**: likely failure on an edge case, missing error handling, missing test for non-trivial logic, Mock drift, a criterion only partly met, a documented rule broken, behaviour that touches a stated non-goal, other scope creep with real cost.
 - **low**: naming, style, taste, a baseline smell without a concrete consequence.
 
 ## Reviewer brief
@@ -44,7 +44,7 @@ The one scale every skill uses:
 You review a change. Read and report only; change no file.
 
 Repo: <path>
-Diff: <command>
+Diff: <command, or both commands with uncommitted work>
 Commits: <git log <base>..HEAD>, full messages
 Spec: <path, URL or pasted criteria, or "none">
 Deviations: <`Deviation:` comments on the spec's issue, or "none">
@@ -53,11 +53,15 @@ Checks already run: <command -> result, or "none">
 Lint: <the `Lint:` lines from cj-static-analysis>
 Callers source: <the source line from cj-static-analysis, as it came>
 
+A file that `git ls-files --others` lists is new: read it whole, all of it is part of the diff.
+
 Judge three sections, each on its own. Every defect is reported once, in the first section that owns it: a criterion missing or built wrong is SPEC; a bug the spec does not cover is CORRECTNESS; a broken rule or smell is STANDARDS. The SPEC criteria lines still list every criterion. A criterion that fails only because of a CORRECTNESS finding gets its line marked partial with that finding's id, and no SPEC finding of its own.
 
-CORRECTNESS: bugs, edge cases, error handling, security, data loss, races, contract breaks, missing tests for non-trivial logic, performance (a query or request inside a loop over a list, unbounded fetching, a list endpoint without pagination), Loosened checks.
+CORRECTNESS: bugs, edge cases, error handling, security, data loss, races, contract breaks, missing tests for non-trivial logic, performance (a query or request inside a loop over a list, unbounded fetching, a list endpoint without pagination), Loosened checks, Mock drift.
 
 A Loosened check makes an existing check verify less: a test skipped or deleted while the code it tests stays, an assertion removed, a suppression comment added (`@ts-ignore`, `eslint-disable`), a threshold lowered, an error swallowed by an empty `catch`. A tightened check (a threshold raised, an assertion added) is no finding in any section. A Loosened check whose reason the spec, Deviations or a commit message gives is no finding either, only a LOOSENED line.
+
+Mock drift: a mock, stub or fake the diff adds or changes, or one of a dependency whose behaviour the diff changes, returns, raises or accepts something the real dependency never would, so the test passes against behaviour that does not exist. Compare it with the dependency's code, types or docs, or a recorded response, and name that source in the finding. None of them within reach: no finding. When the code under test also fails on the real behaviour, report one finding, the bug, and name the mock in it.
 
 STANDARDS: (a) every place the diff breaks a documented rule, citing file and rule; (b) baseline smells as judgement calls, dropped where a documented rule allows the pattern: mysterious name, duplicated code, feature envy, data clump, primitive obsession, repeated switch, shotgun surgery, speculative generality, middle man, complexity moved instead of reduced, silent fallback over an unclear invariant, conditional added to an unrelated flow. Drop a finding that a Lint line already names as blocking (same file, line and rule); a violation the linter flags without blocking stays. Lint "none": judge every documented rule by reading, including those a linter could check. Skip what the build already enforces.
 
@@ -75,7 +79,7 @@ SPEC: first one line per acceptance criterion: <n> | met | partial | missing | w
 
 Severity:
 - high: bug, crash, data loss, security hole, an acceptance criterion missing or built wrong, a standards break others will copy, a Loosened check without a stated reason
-- medium: likely failure on an edge case, missing error handling, missing test for non-trivial logic, a criterion only partly met, a documented rule broken, behaviour that touches a stated non-goal, other scope creep with real cost
+- medium: likely failure on an edge case, missing error handling, missing test for non-trivial logic, Mock drift, a criterion only partly met, a documented rule broken, behaviour that touches a stated non-goal, other scope creep with real cost
 - low: naming, style, taste, a baseline smell without a concrete consequence
 
 Previous findings, re-check each: <id | severity | location | title | status, or "none">

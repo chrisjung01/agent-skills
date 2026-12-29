@@ -14,7 +14,7 @@ Call the Skill tool with "cj-project-context" for: commands (lint and analyzer),
 
 1. **Code index**: the service the `code-index` fact names, with the commit it indexed.
 2. **Analyzer**: a tool that resolves references the way the compiler does: a language server the harness offers, or an analyzer command from `commands`, such as one that reports unused code.
-3. **`grep`**: a word-bounded search over the tracked files. Always there, never certain: it misses calls through dependency injection, codegen or a string name, and it hits comments and namesakes.
+3. **`grep`**: a word-bounded search over the tracked files, plus new files not yet added when the diff includes uncommitted work (`git grep --untracked`). Always there, never certain: it misses calls through dependency injection, codegen or a string name, and it hits comments and namesakes.
 
 The analyzer and a current code index are **checked** sources. A code index is current when its indexed commit is the diff's base commit, the merge base (`git merge-base <base> <head>`), not the tip of the base branch; one that does not report its commit is not. An analyzer is checked only for the question it answers: a report of unused code that leaves tests out answers orphaned symbols, not caller lists, which then come from the next source. Such a report often leaves out exported or public symbols; for the ones it leaves out, orphans come from the next source. `grep` and any other code index are **unchecked**, and `grep` at the diff's head fills in what that index has not seen.
 
@@ -40,7 +40,7 @@ One line per orphaned symbol: `<symbol> | <file:line> | <source> | finding or qu
 
 ## Findings the linter already blocks
 
-- Run the lint command from `commands` over the changed files that exist at the head and that its config covers, or over the project when it takes no file list. A command that only compiles or type-checks is no lint command; one that reports named lint rules, or the one the CI lint step runs, is, whatever its name. Never a variant that fixes files.
+- Run the lint command from `commands` over the changed files (with uncommitted work, new files not yet added too) that exist at the head and that its config covers, or over the project when it takes no file list. A command that only compiles or type-checks is no lint command; one that reports named lint rules, or the one the CI lint step runs, is, whatever its name. Never a variant that fixes files.
 - A violation **blocks** when it makes the CI lint step fail (`ci`): errors, and warnings only where CI fails on warnings. No CI lint step found: nothing blocks. A violation at a lower severity blocks nothing, so a finding about it stays.
 - Answer `Lint: <command> -> exit <code>`, then one line per blocking violation: `Lint: <file:line> <rule>`.
 - No lint command: `Lint: none, no lint command found`. The command fails to run (a missing tool, a config error, a crash, as opposed to violations found): `Lint: none, <command> did not run: <error line>`. Both count as a repo without a linter, where every documented rule is judged by reading.

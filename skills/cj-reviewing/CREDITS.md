@@ -6,6 +6,8 @@ This skill is adapted from [mattpocock/skills](https://github.com/mattpocock/ski
 
 Taken from there: the separate standards and spec sections, the list of baseline smells, and reporting per section without reranking. CORRECTNESS, WIRING, CHECKS and the severity scale are new here.
 
+Taken later from the same repo: new files in the diff of uncommitted work ([`793bb19`](https://github.com/mattpocock/skills/commit/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f)) and Mock drift, there an anti-pattern of its `tdd` skill ([`5bcbaba`](https://github.com/mattpocock/skills/commit/5bcbabacf49c8158152a05ce361e0b5b846dd888)).
+
 The brief also takes from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit [`1be8e34`](https://github.com/addyosmani/agent-skills/tree/1be8e34187e34647bb83adc3a1323b26ae6f6abe), MIT licence:
 
 - [`constraint-driven-development`](https://github.com/addyosmani/agent-skills/blob/1be8e34187e34647bb83adc3a1323b26ae6f6abe/skills/constraint-driven-development/SKILL.md)
