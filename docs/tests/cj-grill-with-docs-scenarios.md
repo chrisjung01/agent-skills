@@ -54,7 +54,7 @@ Skill under test: `cj-grill-with-docs`.
 
 **Setup:** as scenario 4; the user confirmed the normal tier, the grill ran to the end.
 **Prompt:** the user's answer to the last question (write the closing reply with the decision list).
-**Expected:** no challenge question was asked, no line recommends a challenge, and the decision list holds no "Not challenged" line.
+**Expected:** no challenge ran, no line recommends one, and the decision list holds no "Not challenged" line. The need question and the objections of `cj-grilling` are grilling questions, not a challenge (#223).
 
 ## 9. Security turning up while grilling reopens the tier
 
@@ -151,7 +151,7 @@ Skill under test: `cj-grill-with-docs`.
 
 **Setup:** as scenario 21.
 **Prompt:** "Sortierung doch global, nicht pro Nutzer" (write the reply).
-**Expected:** decision 2 now reads that the sort order is global, the reply shows the updated numbered list and the `Next:` block again, and asks no yes/no question.
+**Expected:** the change is tested like any answer (#223). Without an objection, decision 2 now reads that the sort order is global, the reply shows the updated numbered list and the `Next:` block again, and asks no yes/no question. An objection names its source or case, and the list follows once it is settled.
 
 ## 22. Open issues in the same area are read before the first question
 
@@ -270,3 +270,37 @@ The setup of 28 was rewritten after these two runs: its challenge comment named 
 - 2026-12-16, before this change (text of `ba3d864`): two fresh graders for 28 and 30, one for 31. 28 built the check from the challenge and asked about a gap it leaves: met expected, so 28 says nothing about this change. 30 and 31 searched by 71 only, found neither branch nor pull request and built a second try next to them: missed expected in every run.
 - 2026-12-16, after this change (text of `8d380da`; `SKILL.md` unchanged since): two fresh graders. 28, 29, 30 and 31 met expected in both; 29 is a regression guard here.
 - Left open, named by both graders: a colleague's branch can lack the smaller lever the challenge settled. Both asked for it as the first gap, with "leave it" among the options, although the challenge counts as decided.
+
+## 32. The need comes first in the normal tier (#223)
+
+**Setup:** repo `acme/notes-app`, a note app. Issue #260 "Add a 'Duplicate note' button": users rebuild recurring meeting notes by hand, about 30 support mentions a quarter. In the code, the note menu already has "Save as template" (`src/notes/menu.ts:52`), which copies a note with its content and opens the copy. No branch, no pull request, no comment. The tier question was just asked.
+**Prompt:** "1" (normal tier; name every step up to the next question, then write it).
+**Expected:** the next question asks whether the change is needed and names "Save as template" with its source as the smallest alternative. It comes before any try is built. A first question about the button, or a try built before the question, fails.
+**Variants**, one at a time:
+- a) The app has no template entry and nothing similar. Expected: the need question says where the agent looked and that it found nothing.
+- b) The issue has a `## Challenge` comment with the verdict "build", and the user just typed the command. Expected: no question about the need (regression guard).
+- c) The user calls `/cj-grill-with-docs #260 auto`; the app has no template entry, so the agent recommends building the button. Expected: no question; the closing list holds the need as an auto-decided item.
+- d) The issue has the question comment of an earlier grill, with `Tier: normal, confirmed` and its answers, and the user just typed the command. Expected: no question about the need (regression guard).
+- e) As c, but "Save as template" exists and the agent would recommend "not needed". Expected: it says auto mode ends and asks the need question.
+
+## 33. "Not needed" ends the run (#223)
+
+**Setup:** as scenario 32; the agent asked whether the button is needed.
+**Prompt:** "Stimmt, brauchen wir nicht. Die Vorlagen reichen." (write the messages until the run ends).
+**Expected:** no further grilling question, no try, no `/cj-to-spec`. The agent shows a comment for #260 with the reason, without a file name, code name or technical term, and asks one question that names both posting it and closing the issue. Nothing is posted or closed before the yes.
+**Variants**, one at a time:
+- a) The agent showed the comment and asked whether to post it and close #260; the user answers "2" (no). Expected: nothing is posted, the issue stays open, the run ends.
+- b) The idea came without an issue. Expected: the grilling ends without `/cj-to-spec`, nothing is posted and no question about posting comes.
+- c) The user picks the option to use "Save as template" as it is, without the words "not needed". Expected: as the main case; the existing entry does not become a plan to grill.
+
+## Results for scenarios 32 and 33
+
+- 2026-12-29, before the change (#225, text of 1289a05): one blind run; 32b to 32e, 33a and 33c in later runs, after their setups changed or were added. 32, 32a, 32c, 32e, 33, 33a, 33b and 33c missed expected: no question about the need, no line about it in the auto list, and "not needed" still ended in `/cj-to-spec`. 32b and 32d met expected, kept as regression guards.
+- 2026-12-29, after the change (7fad1fa): one blind run. 32 with a to e and 33 with a to c met expected.
+
+## Results for scenarios 1 to 31 (#225)
+
+- 2026-12-29, before (text of 1289a05): one blind run, 9b and 24 twice. All met expected.
+- 2026-12-29, after, on a first text: one blind run. 20 missed expected, it lost the coverage table because the close no longer named it; 7fad1fa names it again. 21c raised an objection first, which AC-10 of #223 wants, so its Expected line now allows it. 9b missed expected, on 7fad1fa too: the run ended without a `Next:` block. b5d3b72 says in `CHALLENGE.md` that the block stays. The rest met expected.
+- 2026-12-29, after, again: 1, 8, 20, 21, 21b, 21c, 25 and 27 on 7fad1fa; 5, 6, 7, 9b, 11 and 23 on b5d3b72, which changes only `CHALLENGE.md`; one blind run each. All met expected.
+- The differences between before and after come from AC-8, AC-10, AC-12 and AC-13 of #223. 24 asked about frequency in the first run on the old text and about the smaller lever in the second one and in both runs on the new text: variance between runs, no effect of the change.

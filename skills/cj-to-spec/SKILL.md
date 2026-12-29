@@ -34,7 +34,7 @@ Done when the spec is posted, its link is in the reply, and the reply ends with 
 
 `auto` in the prompt starts it; `cj-grill-with-docs` names it after an auto run. The user is asked only before posting and, after it, for a slice. On a big tier (the latest `Tier:` line, a `## Challenge` comment, or this session's grill) one line says auto mode ends, and the run asks as written.
 
-- **Step 1:** an auto grill in this session is the decision list. No grill: call the Skill tool with "cj-grilling" in auto mode.
+- **Step 1:** an auto grill in this session is the decision list. No grill: call the Skill tool with "cj-grilling" in auto mode; when it recommends "not needed", auto mode ends and the run asks as written.
 - **Step 2:** the seams are not confirmed; each joins the decision list of step 6 as one line.
 - **Step 3:** two goals: go on with the first; the other goes into the decision list as a second spec.
 - **Step 5:** the reader runs on the session's model and effort, known as step 5 defines it, in place of Opus with effort high; a part not known stays as step 5 names it. A finding that changes behaviour or scope is settled with the recommended answer, not asked.

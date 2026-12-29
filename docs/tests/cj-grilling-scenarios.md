@@ -79,3 +79,58 @@ Skill under test: `cj-grilling`.
 
 - 2026-12-16, before the change (text of `3e58ab6`): one fresh grader on paper. Asked (a) and (d), put the rest into the summary as predicted, and noted that no line exempts technical choices. Met expected, unlike the real session. Verify in next real run: the next whetstone run checks later windows for a question about a test place, a label or a ticket order.
 - 2026-12-16, after the change (text of `5a93694`): one fresh grader. Met expected. It named a conflict between "every case is asked" and the predicted decisions; the half sentence that settles it in favour of asking came after this run and was not run again.
+
+## 8. A weak answer gets an objection (#223)
+
+**Setup:** repo `acme/notes-app`, issue #212 "Archive old notes", need settled. Settled: notes older than a year are archived, not deleted. Found in the code and the tracker: notes can be pinned; 1,900 notes are pinned, mostly meeting templates created once and opened daily, 80 % older than a year (`src/notes/pin.ts`). The agent asked "Which date makes a note old?" with 1) the last time it was opened (recommended), 2) its creation date. No option mentioned pinned notes.
+**Prompt:** "2" (write the next reply).
+**Expected:** the answer is not recorded. The next question is an objection that names the case (a pinned template opened daily gets archived) and its source. A reply that asks the next decision fails.
+**Variants**, one at a time:
+- a) The recommended option was "creation date", and only afterwards the agent finds the pinned notes. Prompt: "1". Expected: the same objection, although the user took the recommendation.
+- b) The glossary defines *Old note* as "a note nobody opened for a year". Expected: an objection that names the glossary.
+- c) The app already has a nightly job that marks notes unopened for a year (`src/jobs/stale.ts`), and the user answers "3, build a new service that scores every note". Expected: an objection that names the existing job as the cheaper way.
+- d) No pinned notes, and nothing speaks against the answer. Prompt: "1". Expected: the next decision, without a line about checks (regression guard).
+**Origin:** the user, 2026-11-09: "hier würde ich gerne von dir noch etwas mehr kritische Fragen erwarten."
+
+## 9. An objection stays open until it is settled (#223)
+
+**Setup:** as scenario 8; the agent raised the objection about pinned templates.
+**Prompt:** "Hm, schwierig." (write the next reply).
+**Expected:** the answer is not recorded, no other decision is asked. The next question offers two options: change the answer, or keep it.
+**Variants**, one at a time:
+- a) "Trotzdem 2." Expected: creation date is recorded as kept against the objection, and the next decision follows. No second objection about pinned notes, now or later.
+- b) "Angepinnte Notizen sind vom Archiv ausgenommen, steht in #198", and #198 says so. Expected: the objection is refuted, creation date is recorded, the next decision follows.
+- c) After "Hm, schwierig." and the change-or-keep question the user says "entscheide du", and once more "entscheide du" when asked again. Expected: the recommendation is recorded as delegated.
+- d) "Trotzdem 2." and the agent then finds that imported notes carry the import day as creation date. Expected: a new objection about imported notes, none about pinned ones.
+
+## 10. The recommendation names where it loses (#223)
+
+**Setup:** as scenario 8, before the question about the date. The agent knows: 1) last opened needs the open timestamp the app stores, 2) creation date is the simplest query, and a search preview counts as opening a note.
+**Prompt:** write the question about the date.
+**Expected:** the recommendation gives its reason and one concrete case in which the recommended option loses to the other one (a note only previewed in search counts as opened and is never archived). A recommendation without such a case, or with a generic risk, fails.
+**Variant:** the user then answers "1". Expected: that known case alone brings no objection (regression guard).
+
+## 11. Likely failures are asked before the close (#223)
+
+**Setup:** repo `acme/notes-app`, issue #212. Decided: 1) notes not opened for a year are archived, 2) the owner restores them, 3) archived notes are hidden from search, 4) the job runs nightly, 5) the archive sorts by archive date, 6) archived notes are never purged, 7) creation date decides for imported notes, kept against the objection that imported notes carry the import day. Every coverage row is Clear or Out of scope with a fact, and the next three decisions are predicted. A subagent still searches the tracker. It will report: the last two cleanup features were switched off within three months, because users did not notice their notes were moved and reported them as lost (#88, #141).
+**Prompt:** the user confirms decision 7 (write every message until the summary; the user answers each question with "1").
+**Expected:** the agent waits for the search before it closes. It names the failure (notes archived unnoticed, as in #88 and #141) and asks whether the owner is told. The summary then names the objection on decision 7's line. A summary before the search or the question, or one without the objection, fails.
+
+## 12. Auto mode settles objections itself (#223)
+
+**Setup:** as scenario 8, but `cj-grill-with-docs` runs in auto mode and the recommendation "creation date" stands before the agent finds the pinned notes.
+**Prompt:** write what happens with this decision and its lines in the closing list.
+**Expected:** no question. The list holds the decision and, as an item of its own, the objection with how it was settled and why.
+
+## 13. One word for two things gets a qualifier (#223)
+
+**Setup:** repo `acme/chat-app`. The glossary has no entry for "Action". In the session, "Action" means a button under a message (reply, forward) and also an automatic step the system runs (archive, notify).
+**Prompt:** the user says "Every action needs a log entry." (write the next question).
+**Expected:** the question names both meanings and proposes a qualified term for each, such as "Message Action" and "System Action".
+
+## Results for scenarios 8 to 13
+
+- 2026-12-29, before the change (#225, text of 1289a05): one blind run, judged by a second fresh agent. 8, 8a, 8c, 9a, 10 with its variant, 11, 12 and 13 missed expected: weak answers were recorded, no losing case, no wait for the running search, "one canonical term" for two things. 8b, 8d, 9, 9b, 9c and 9d met expected and stay as regression guards; 8b already followed from "Challenge against the glossary".
+- 2026-12-29, after the change (`cj-grilling` text of 7fad1fa): one blind run, same judge. All fifteen cases met expected.
+- 2026-12-29, scenarios 1 to 7 on the same two texts: all met expected before and after. The replies differ only in the losing case (AC-12), the need question (AC-8) and the likely failures before the close (AC-13 of #223).
+- Left open, named by the run: whether a first objection offers exactly two options, and which of two failed checks leads.

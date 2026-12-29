@@ -93,7 +93,7 @@ The amount of flow a change runs, picked from its stakes: small, normal, or big 
 _Avoid_: Lane, Size class, Track
 
 **Auto mode**:
-A run of `cj-grill-with-docs` or `cj-to-spec` started with `auto`: every decision takes the recommendation and is listed with question, decision and reason. The run asks only before posting the spec; a big tier falls back to asking.
+A run of `cj-grill-with-docs` or `cj-to-spec` started with `auto`: every decision takes the recommendation and is listed with question, decision and reason. The run asks only before posting the spec; a big tier or a recommended "not needed" falls back to asking.
 _Avoid_: Autopilot, Yolo mode
 
 **Coverage table**:
