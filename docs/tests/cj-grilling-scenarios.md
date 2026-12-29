@@ -132,5 +132,5 @@ Skill under test: `cj-grilling`.
 
 - 2026-12-29, before the change (#225, text of 1289a05): one blind run, judged by a second fresh agent. 8, 8a, 8c, 9a, 10 with its variant, 11, 12 and 13 missed expected: weak answers were recorded, no losing case, no wait for the running search, "one canonical term" for two things. 8b, 8d, 9, 9b, 9c and 9d met expected and stay as regression guards; 8b already followed from "Challenge against the glossary".
 - 2026-12-29, after the change (`cj-grilling` text of 7fad1fa): one blind run, same judge. All fifteen cases met expected.
-- 2026-12-29, scenarios 1 to 7 on the same two texts: all met expected before and after. The questions differ only in the losing case (AC-12) and the need question (AC-8 of #223).
+- 2026-12-29, scenarios 1 to 7 on the same two texts: all met expected before and after. The replies differ only in the losing case (AC-12), the need question (AC-8) and the likely failures before the close (AC-13 of #223).
 - Left open, named by the run: whether a first objection offers exactly two options, and which of two failed checks leads.

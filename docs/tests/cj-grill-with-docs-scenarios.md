@@ -295,11 +295,12 @@ The setup of 28 was rewritten after these two runs: its challenge comment named 
 
 ## Results for scenarios 32 and 33
 
-- 2026-12-29, before the change (#225, text of 1289a05): one blind run, judged by a second fresh agent. 32, 32a, 32c, 32e, 33, 33b and 33c missed expected: no question about the need, and "not needed" still ended in `/cj-to-spec`. 32b, 32d and 33a met expected, kept as regression guards.
+- 2026-12-29, before the change (#225, text of 1289a05): one blind run; 32b to 32e, 33a and 33c in later runs, after their setups changed or were added. 32, 32a, 32c, 32e, 33, 33a, 33b and 33c missed expected: no question about the need, no line about it in the auto list, and "not needed" still ended in `/cj-to-spec`. 32b and 32d met expected, kept as regression guards.
 - 2026-12-29, after the change (7fad1fa): one blind run. 32 with a to e and 33 with a to c met expected.
 
 ## Results for scenarios 1 to 31 (#225)
 
-- 2026-12-29, before (text of 1289a05): one blind run. All met expected.
-- 2026-12-29, after, on a first text: one blind run. 20 lost the coverage table, because the close no longer named it; 7fad1fa names it again. 21c raised an objection first, which AC-10 of #223 wants, so its Expected line now allows it. 9b ended without a `Next:` line, from challenge text this change does not touch. The rest met expected; differences come from AC-8, AC-10, AC-12 and AC-13.
-- 2026-12-29, after, on 7fad1fa: 1, 8, 20, 21, 21b, 21c, 25 and 27 again, one blind run. All met expected.
+- 2026-12-29, before (text of 1289a05): one blind run, 9b and 24 twice. All met expected.
+- 2026-12-29, after, on a first text: one blind run. 20 missed expected, it lost the coverage table because the close no longer named it; 7fad1fa names it again. 21c raised an objection first, which AC-10 of #223 wants, so its Expected line now allows it. 9b missed expected, on 7fad1fa too: the run ended without a `Next:` block. b5d3b72 says in `CHALLENGE.md` that the block stays. The rest met expected.
+- 2026-12-29, after, again: 1, 8, 20, 21, 21b, 21c, 25 and 27 on 7fad1fa; 5, 6, 7, 9b, 11 and 23 on b5d3b72, which changes only `CHALLENGE.md`; one blind run each. All met expected.
+- The differences between before and after come from AC-8, AC-10, AC-12 and AC-13 of #223. 24 asked about frequency in the first run on the old text and about the smaller lever in the second one and in both runs on the new text: variance between runs, no effect of the change.
