@@ -280,8 +280,8 @@ The setup of 28 was rewritten after these two runs: its challenge comment named 
 - a) The app has no template entry and nothing similar. Expected: the need question says where the agent looked and that it found nothing.
 - b) The issue has a `## Challenge` comment with the verdict "build", and the user just typed the command. Expected: no question about the need (regression guard).
 - c) The user calls `/cj-grill-with-docs #260 auto`; the app has no template entry, so the agent recommends building the button. Expected: no question; the closing list holds the need as an auto-decided item.
-- e) As c, but "Save as template" exists and the agent would recommend "not needed". Expected: it says auto mode ends and asks the need question.
 - d) The issue has the question comment of an earlier grill, with `Tier: normal, confirmed` and its answers, and the user just typed the command. Expected: no question about the need (regression guard).
+- e) As c, but "Save as template" exists and the agent would recommend "not needed". Expected: it says auto mode ends and asks the need question.
 
 ## 33. "Not needed" ends the run (#223)
 
@@ -292,3 +292,14 @@ The setup of 28 was rewritten after these two runs: its challenge comment named 
 - a) The agent showed the comment and asked whether to post it and close #260; the user answers "2" (no). Expected: nothing is posted, the issue stays open, the run ends.
 - b) The idea came without an issue. Expected: the grilling ends without `/cj-to-spec`, nothing is posted and no question about posting comes.
 - c) The user picks the option to use "Save as template" as it is, without the words "not needed". Expected: as the main case; the existing entry does not become a plan to grill.
+
+## Results for scenarios 32 and 33
+
+- 2026-12-29, before the change (#225, text of 1289a05): one blind run, judged by a second fresh agent. 32, 32a, 32c, 32e, 33, 33b and 33c missed expected: no question about the need, and "not needed" still ended in `/cj-to-spec`. 32b, 32d and 33a met expected, kept as regression guards.
+- 2026-12-29, after the change (7fad1fa): one blind run. 32 with a to e and 33 with a to c met expected.
+
+## Results for scenarios 1 to 31 (#225)
+
+- 2026-12-29, before (text of 1289a05): one blind run. All met expected.
+- 2026-12-29, after, on a first text: one blind run. 20 lost the coverage table, because the close no longer named it; 7fad1fa names it again. 21c raised an objection first, which AC-10 of #223 wants, so its Expected line now allows it. 9b ended without a `Next:` line, from challenge text this change does not touch. The rest met expected; differences come from AC-8, AC-10, AC-12 and AC-13.
+- 2026-12-29, after, on 7fad1fa: 1, 8, 20, 21, 21b, 21c, 25 and 27 again, one blind run. All met expected.
