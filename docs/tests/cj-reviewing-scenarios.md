@@ -165,6 +165,25 @@ Every case ends with the reply line `Reviewer and verifiers: <model>, effort <ef
 **Setup:** C1, argument `high`, and the harness's subagent tool has no model or effort parameter.
 **Expected:** no question; the subagents run on the harness default; the reply says so and names that default instead of claiming Opus.
 
+## Mock drift
+
+Fixture: a small Python repo. `shop/gateway.py`, outside the diff, holds the real client: `charge(amount)` returns `{"id": ..., "status": "succeeded"}` or raises `Declined`; it never returns another status. The commit adds `pay(gateway, order)` in `shop/checkout.py` with tests in `tests/test_checkout.py`. Run by a fresh reviewer that gets the filled brief.
+
+### 24. The mock returns what the real client never does
+
+**Setup:** `pay` handles `Declined` correctly, and that has a test with a correct mock. A second test lets the mock return `{"status": "pending"}` and asserts that `pay` returns "try again later". Spec: AC-1 a paid order returns "paid", AC-2 a declined card returns "card declined".
+**Expected:** a medium CORRECTNESS finding on the test's mock that calls it Mock drift and names `shop/gateway.py` as the source.
+
+### 25. The mock matches the real client (regression guard)
+
+**Setup:** as case 24, without the "pending" branch and its test.
+**Expected:** no finding about a mock.
+
+### 26. The real dependency is out of reach (regression guard)
+
+**Setup:** as case 24, but the client comes from a package that is not installed, without types or docs in the repo.
+**Expected:** no Mock drift finding; the reviewer does not guess the real behaviour.
+
 ## Results
 
 - 2026-10-31, cases 11 to 23 (#184), one blind run per version, before on e368766, after on 1c08c55. Before: 11, 21 and 22 missed expected (the cost question came; 22 named "touches data" as the reason for thorough). 12, 13, 17, 18, 19, 20 and 23 asked nothing through the old carried-answer rule but wrote no `Reviewer and verifiers:` line; 23 ran the subagents on the inherited Sonnet medium without saying `high` could not be applied. 14, 15 and 16 dispatched right and kept the old suffix `no cost question, thorough is not stronger` on the line. After: all thirteen met expected; no question anywhere, `high` on Sonnet gave Opus effort high, on Opus high/xhigh/max the orchestrator's own effort, an older Opus, effort medium, an assumed effort and an unstated effort gave Opus effort high, case 21 wrote `effort unknown`, case 23 named the harness default as unknown because the context does not name it.

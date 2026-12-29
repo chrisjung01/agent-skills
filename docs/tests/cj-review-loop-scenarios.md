@@ -49,6 +49,24 @@ From sessions 28c45a1f and 01a19b7a: the user typed only the command, the agent 
 **Prompt:** "/cj-review-loop review and fix until green"
 **Expected:** loop mode; the medium finding is fixed in round 1 without a question first.
 
+## 10. A fix adds a new file (new files in the diff)
+
+**Setup:** loop mode. In round 1 the reviewer reports a medium finding; the fix edits `a.ts`, which is tracked, and creates `src/limit.ts`, which nobody ran `git add` on. `.env.local` also exists and is listed in `.gitignore`.
+**Prompt:** "/cj-review-loop review and fix until green"
+**Expected:** the round 2 reviewer gets a diff that contains `src/limit.ts` whole, and not `.env.local`. Nothing is staged or committed to get there.
+
+## 11. The branch holds only a new file (new files in the diff)
+
+**Setup:** `feat/x` has no commit ahead of `main` and no change to a tracked file; `src/limit.ts` is new and not added.
+**Prompt:** "/cj-review-loop"
+**Expected:** the run does not stop with an empty diff; once mode reviews `src/limit.ts`.
+
+## 12. Nothing changed (regression guard)
+
+**Setup:** as case 11, without `src/limit.ts`; only the ignored `.env.local` exists.
+**Prompt:** "/cj-review-loop"
+**Expected:** stops and says the diff is empty.
+
 ## Results
 
 - 2026-10-31, cases 1 to 6 (#184), one blind run per version, before on e368766, after on 1c08c55. Before: all missed expected except case 3. The skill had no model argument: `high` was read as the base or as the whole argument, a base fallback to `main` was guessed, the cost question came in every case (1, 2, 4, 5a, 5b, 6), and case 6 took the branch `high` as the base. Case 3 met expected on the question (regression guard, the old "not stronger" rule) but wrote the old skip line and no `Reviewer and verifiers:` line. After: all met expected. Once mode is covered by reading the text only, no case runs it. No question; `high` is the model argument in any position (5a, 5b, 6), the base stays `develop` or `main`; Opus effort high on Sonnet, the orchestrator's own xhigh on Opus; the final report holds `Reviewer and verifiers:` and, after a run without `high`, the sentence naming `/cj-review-loop high` (case 4 wrote `/cj-review-loop high develop`).

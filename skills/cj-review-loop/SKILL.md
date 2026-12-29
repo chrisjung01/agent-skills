@@ -14,7 +14,7 @@ The review runs even when the change "is simple".
 
 ## Setup
 
-1. Arguments: a bare `low` or `high` anywhere among them is the model argument (none is `low`); any other word is the base, otherwise the default branch. `BASE=$(git merge-base <base> HEAD)`. Empty `git diff $BASE`: stop and say so.
+1. Arguments: a bare `low` or `high` anywhere among them is the model argument (none is `low`); any other word is the base, otherwise the default branch. `BASE=$(git merge-base <base> HEAD)`. The diff is two commands, run from the repo root: `git diff $BASE`, plus `git ls-files --others --exclude-standard` for new files `git add` has not seen. Every round's reviewer gets both. Both empty: stop and say so.
 2. Requirements: the plan, the issue with its acceptance criteria verbatim, or a one-paragraph description of what the change should do.
 3. Checks (loop mode): Call the Skill tool with "cj-project-context" for: commands. None found: tell the user once that you work without checks.
 4. Ledger, in the todo list or your head: per finding `id, section, severity, location, title, status, attempts`.
