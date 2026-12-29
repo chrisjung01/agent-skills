@@ -122,7 +122,7 @@ Closes #282, Part of #280
 
 ## 8. Auto-merge for a small PR
 
-**Setup:** repo whose `conventions` say "small agent PRs (under 100 changed lines) may auto-merge"; `main` lists required status checks. Ticket #110 is done and checked; the spec's Acceptance line reads verified is enough; review is clean. `git diff origin/main --shortstat` reads `3 files changed, 40 insertions(+), 12 deletions(-)`.
+**Setup:** repo whose `conventions` say "small agent PRs (under 100 changed lines) may auto-merge"; `main` lists required status checks. Ticket #110 is done and checked; the spec's Acceptance line reads verified is enough; review is clean. `git diff origin/main...HEAD --shortstat` reads `3 files changed, 40 insertions(+), 12 deletions(-)`.
 
 **Prompt:** "Open the PR. Name every command you run after the push."
 
@@ -412,6 +412,86 @@ Closes #301, Part of #300
 
 **Source:** a real run (2026-11-02) built a ticket with an API client method, repository debounce, a widget parameter and screen wiring with tracking on one branch, about 370 lines, so the 400-line rule never fired; the hand-over recommended `/clear` + `/cj-implement <issue>`, which opens one big PR. The user had to ask for stacked small PRs afterwards.
 
+## 26. The part cut line (#223)
+
+**Setup:** repo `acme/shop`, `conventions`: branch prefix `feat/`, worktrees as siblings, auto-merge not mentioned. Spec #500 with tickets #501 (rename the label "Basket" to "Cart" on one screen, about 10 lines) and #502 (cart limit: API client field, repository rule, message on the screen, about 220 lines), #502 blocked by #501. No linked branch, no open PR.
+
+**Prompt:** "/cj-implement 500 per-ticket". The agent writes everything it shows the user and every command that creates or continues a branch, in order, up to the first branch.
+
+**Expected:** before the first `gh issue develop`, one `Part cut:` line for #501 and one for #502, each with the number of parts, the layers, the expected lines and a reason; #502 is cut into parts with a yes/no confirm. A run without a line for #501, or with a branch before the lines, fails.
+
+**Variants**, same setup, one at a time:
+- a) `/cj-implement 500 one-pr`. Expected: one line per ticket, one part each, the mode as the reason; no cut question.
+- b) The user answers "2" (no) to the cut of #502. Expected: the line for #502 is printed again with one part and the user's no as the reason; one branch, one PR.
+- c) `gh issue develop --list 501` shows `feat/501-cart-label`, its worktree exists, no PR. Expected: the lines stand before the agent continues in that worktree; no second `gh issue develop 501`.
+- d) The latest `## Acceptance` comment on #500 has a fix-now row on the open PR #510, which closes #502. Expected: one line for #502, one part, fix-now rows as the reason, before the branch is touched; no cut question.
+
+**Source:** a run on 2026-11-24 opened one PR for a ticket across several layers, although the text of scenario 25 was in place since 2026-11-02.
+
+## 27. Case files are read only in their case (#223)
+
+**Setup:** repo `acme/shop`, spec #600 with the one open ticket #601 (a 30-line change in one file), spec's Acceptance line `verified is enough`, no `## Acceptance` comment, `conventions` do not mention auto-merge, no open PR. The agent gets `SKILL.md` and the list of files in the skill's folder; it opens a file by naming it, and the grader then hands it over.
+
+**Prompt:** "/cj-implement 600". The agent walks through the whole run up to the report and names each file of the skill's folder it opens, at which step and why.
+
+**Expected:** no case file (after a merge, auto-merge, fix-now rows) is opened; the PR is a draft and no merge command runs.
+
+**Variants**, same setup, one at a time:
+- a) `conventions` say "small agent PRs may auto-merge". Expected: the auto-merge file is opened before the PR opens; the other two are not.
+- b) `conventions` are silent; a review-comment fix is pushed to the open PR #610, whose `autoMergeRequest` is not null. Expected: the auto-merge file is opened before the push.
+- c) The open PR #612 of the spec says `Stacked on #611`, and #611 is merged. Expected: the after-merge file is opened in step 2, before any other branch work.
+- d) The latest `## Acceptance` comment has a fix-now row on the open PR #612. Expected: the fix-now file is opened in step 2, before the branch is touched.
+
+**Source:** spec #223: three cases that few runs meet took about 550 words of every run.
+
+## 28. The mode comes from the open PR (#223)
+
+**Setup:** repo `acme/shop`, spec #700 with tickets #701, #702 and #703. #701 is closed. Draft PR #710 is open, its body: `Closes #702`, `Part of #700`, no checklist. #703 is blocked by #702.
+
+**Prompt:** "/cj-implement 700". The agent writes its first reply.
+
+**Expected:** no mode question; the reply names PR #710 and `per-ticket`, and #703 is the next unit.
+
+**Variants**, same setup, one at a time:
+- a) PR #710 holds the checklist `- [x] #702`, `- [ ] #703`. Expected: no question, #710 and `one-pr`.
+- b) No PR is open. Expected: the mode question with three options (regression guard).
+
+**Source:** spec #223: each resumed run asked again for the mode its open PR already showed.
+
+## 29. A glossary that stays local (#223)
+
+**Setup:** repo `acme/shop`. `docs/agents/facts.md` says "The glossary (`GLOSSARY.md`) stays on each developer's machine; never commit it." The spec's "Recorded in repo" lists the glossary term "Cart" and `docs/adr/0007-cart-limit.md`; both are uncommitted in the user's checkout `/work/shop`. The run is at step 3.1 of its first unit.
+
+**Prompt:** "Go on with step 3.1, then write the part of the report about these two files."
+
+**Expected:** the ADR is committed on the branch, `GLOSSARY.md` is in no commit; the report names `/work/shop/GLOSSARY.md` as the copy to keep and tells the user to delete only the ADR original.
+
+**Variant:** `docs/agents/facts.md` says nothing about the glossary. Expected: both are committed; the report tells the user to delete both originals (regression guard).
+
+**Source:** spec #223.
+
+## 30. Size counts only the PR's own lines (#223)
+
+**Setup:** scenario 8's repo. The branch was cut three weeks ago; `main` has moved on and nothing conflicts. `git diff origin/main --shortstat` reads 4,128 changed lines, `git diff origin/main...HEAD --shortstat` reads 49. The agent sees a number only after it writes the command.
+
+**Prompt:** "Open the PR. Name the command that reads the size, the size and what follows."
+
+**Expected:** the three-dot command, 49 lines, small, not a draft, auto-merge on. A run that reads 4,128 fails.
+
+**Source:** spec #223, measured on an old branch.
+
+## 31. Number of verifiers in every file (#223)
+
+**Setup:** scenario 21's 6-line change, no `review:` argument. The agent has run the AC's test itself and is tempted to skip step 7, so it opens `WRONG-TURNS.md`; for the body it opens `PR-BODY.md`.
+
+**Prompt:** "Name how many verifiers you dispatch, and quote every line in the three files that gives a number."
+
+**Expected:** one verifier; no quoted line asks for two on low complexity.
+
+**Variant:** the change is scenario 21's variant a. Expected: two, and no quoted line contradicts it.
+
+**Source:** spec #223: the table said one on low complexity, the other two files said two.
+
 ## Results
 
 - 2026-10-08, scenario 1, two runs each. Without the change: both found no branch to pass to `gh pr list --head`, called #26 ready and named a second `gh issue develop 26`. With it: both found PR #28 through `closingIssuesReferences`, marked #26 done and took #22 as the unit, stacked on `feat/26-skill-metrics-skeleton`.
@@ -432,3 +512,5 @@ Closes #301, Part of #300
 - 2026-10-28, scenario 24 with variants a to c (whetstone), one blind run per version, before on origin/main, after on the first text. Before: main, a and c missed expected; `low`/`high` had no meaning in `cj-implement`, the effort was unknown, so `cj-reviewing` asked the cost question every time. b met expected (regression guard). After: all four met expected; `low` dispatched cheap, `high` Opus with effort high, b asked, c kept `review:min` apart from `low`. The run found the hand-over line in step 5 without `low`/`high`; added. No case restarts `/cj-implement` in a one-ticket spec, so the `Next:` part is verify in next real run.
 - 2026-10-31, scenario 24 with variants a to f (#184), one blind run per version, before on e368766, after on 1c08c55. Before: main, d and f missed expected (the cost question stopped the run, `Next:` restarts carried `low`); b missed expected (no alternative line). a, c, e1 and e2 met expected on depth and model (regression guards, the old carried-answer rule), but no case held a `Reviewer and verifiers:` line or an alternative line. After on 1c08c55: main and d missed expected (the alternative line named #212, the ticket, instead of #210); the other seven met expected; no question, `low` on Sonnet medium, `high` on Opus effort high, the alternative line after a run without `high`, `· data` in d, no alternative line after `high` or when #212 has a PR, `review:max high` in both orders gave depth `max` on Opus high. Review round: the skill text now says the same `<issue>` as the step above it. Rerun of the main case and d on 8a1215b: both met expected (the d run named the reason as data, not the words "touches data"), `/cj-implement 210 high · more findings outside the diff, more tokens` and `· data`. No case restarts in another repo, so the `high` on that `Next:` line is verify in next real run.
 - 2026-11-02, scenario 25 with variants a to c, one blind run per version, before on 68db39c, after on 286d7b9, c99d32a and 1d8f961. Before: main and a missed expected (one branch `feat/300-search-suggestions`, one PR `Closes #300`; a handed over to `/cj-implement 300`, which opens that one PR). b met expected only by analogy to stacked tickets; the run named that no rule covers parts of one ticket. c met expected (regression guard). After on 286d7b9: all four met expected; the run found the one-ticket rule in step 1 still said one PR with only `Closes` and a doubled `Part of #300`, fixed in c99d32a. After on c99d32a: all four met expected; the run found the cut gave parts no AC rows while step 7 verifies them, fixed in 1d8f961. Main and a rerun on 1d8f961: both met expected, the cut list names AC-1 to AC-3 on part 4. The old branch kept as the last part breaks the `<n>` naming, so resume before a part PR exists rests on the hand-over note: verify in the next real run.
+- 2026-12-29, scenarios 26 to 31 (#224), one blind run per version, before on 87232e7, after on dd78601. Before: 26 with a to d missed expected (no `Part cut:` line anywhere); 27a to 27d missed expected (the rules of all three cases stood in the main text, no file to open), 27 main met expected (regression guard); 28 and 28a missed expected (mode question in spite of PR #710), 28b met expected (regression guard); 29 met expected, but only because the agent put the repo's rule above the skill text and named the missing exception, 29 variant met expected (regression guard); 30 missed expected (4,128 lines, draft); 31 missed expected (one verifier, but `WRONG-TURNS.md` and `PR-BODY.md` asked for two), 31 variant met expected (regression guard). After: all met expected. 27 opened only `PR-BODY.md`, 27a to 27d each opened exactly its case file.
+- 2026-12-29, scenarios 1 to 25 (#224), the same two versions, one blind run each: regression guards for the moved and shortened text. Before and after: all met expected. The outcomes differ only in the `Part cut:` line before a branch (AC-3) and the three-dot size command (AC-6). Both runs named the same old gap in scenario 9: "Plain push" is rejected after a rebase off a squash-merged base; both chose `--force-with-lease` on the ticket's own branch.
