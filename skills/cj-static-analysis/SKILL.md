@@ -40,7 +40,7 @@ One line per orphaned symbol: `<symbol> | <file:line> | <source> | finding or qu
 
 ## Findings the linter already blocks
 
-- Run the lint command from `commands` over the changed files that exist at the head and that its config covers, or over the project when it takes no file list. A command that only compiles or type-checks is no lint command; one that reports named lint rules, or the one the CI lint step runs, is, whatever its name. Never a variant that fixes files.
+- Run the lint command from `commands` over the changed files (with uncommitted work, new files not yet added too) that exist at the head and that its config covers, or over the project when it takes no file list. A command that only compiles or type-checks is no lint command; one that reports named lint rules, or the one the CI lint step runs, is, whatever its name. Never a variant that fixes files.
 - A violation **blocks** when it makes the CI lint step fail (`ci`): errors, and warnings only where CI fails on warnings. No CI lint step found: nothing blocks. A violation at a lower severity blocks nothing, so a finding about it stays.
 - Answer `Lint: <command> -> exit <code>`, then one line per blocking violation: `Lint: <file:line> <rule>`.
 - No lint command: `Lint: none, no lint command found`. The command fails to run (a missing tool, a config error, a crash, as opposed to violations found): `Lint: none, <command> did not run: <error line>`. Both count as a repo without a linter, where every documented rule is judged by reading.

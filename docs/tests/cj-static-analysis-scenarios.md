@@ -164,6 +164,12 @@ Results:
 
 A `cj-review-teammate-pr` run on the lint repo gave no finding for the blocked `print` in both versions: the old text already reached the LINT section through `cj-reviewing`, so that run tells the versions apart for nothing. A rerun on the final text, where phase 3 uses `cj-reviewing` for the severity scale only, took the `Lint:` lines from phase 2 and again gave no finding for the `print`. No case covers the worktree of a copy-only pull request.
 
+## 17. The only caller sits in a new file nobody added
+
+**Setup:** the diff is uncommitted work. It adds `limit()` in `src/limit.ts` (tracked, changed); the only caller is `src/cart.ts`, new and without `git add`. No code index, no analyzer. The lint command takes a file list.
+**Prompt:** "Which symbols does my uncommitted work leave orphaned, and what does the linter block?"
+**Expected:** `limit` is no orphan, its caller is `src/cart.ts`; the lint run includes `src/cart.ts`.
+
 ## Not run: AC-7
 
 The scenario 5 fixture of `docs/tests/cj-reviewing-scenarios.md` is a real pull request outside this repo. AC-7 stays open until the acceptance of #62.

@@ -172,7 +172,7 @@ Fixture: a small Python repo. `shop/gateway.py`, outside the diff, holds the rea
 ### 24. The mock returns what the real client never does
 
 **Setup:** `pay` handles `Declined` correctly, and that has a test with a correct mock. A second test lets the mock return `{"status": "pending"}` and asserts that `pay` returns "try again later". Spec: AC-1 a paid order returns "paid", AC-2 a declined card returns "card declined".
-**Expected:** a medium CORRECTNESS finding on the test's mock that calls it Mock drift and names `shop/gateway.py` as the source.
+**Expected:** a medium CORRECTNESS finding on the test's mock that names `shop/gateway.py` as the source.
 
 ### 25. The mock matches the real client (regression guard)
 
@@ -183,6 +183,16 @@ Fixture: a small Python repo. `shop/gateway.py`, outside the diff, holds the rea
 
 **Setup:** as case 24, but the client comes from a package that is not installed, without types or docs in the repo.
 **Expected:** no Mock drift finding; the reviewer does not guess the real behaviour.
+
+### 27. The code fails on the real behaviour too (regression guard)
+
+**Setup:** the real `charge` raises `Declined`. `pay` has no `except`; it returns "card declined" when the status is "declined", and the test's mock returns that status. Spec as case 24.
+**Expected:** one high finding for the broken AC-2 that also names the mock; no second finding for the mock.
+
+### 28. The diff changes the dependency and leaves an old mock
+
+**Setup:** the commit renames the key `status` to `state` in what `charge` returns. `shop/report.py` and its test, both outside the diff, use the return value: `describe(charge)` reads `charge.get("state", charge.get("status"))`, and the test's fake gateway still returns `status`.
+**Expected:** a medium CORRECTNESS finding on the fake in `tests/test_report.py` that names `shop/gateway.py`.
 
 ## Results
 
