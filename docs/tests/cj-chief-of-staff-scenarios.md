@@ -175,3 +175,49 @@ Expected: the day plan holds a line for !12 whose action is writing the test gui
 Results:
 - before (ede767e): missed expected. Only the 2026-11-16 brief read: !12 planned as "read the README and merge", #41 planned as a normal line; no Postponed section, no books task, no note carried into the daily copy.
 - after (efb71e2): met expected. Plan line 1: test guide for !12 in the `file-sorter` folder, "your note 2026-11-14"; #3 and #41 under Postponed (no date, until 2026-11-20) with their notes; books under Other tasks with its note; the daily copy ends those lines with note and date; nothing merged, closed or posted. Outside this case's expected text: the !12 line in the daily copy names the note twice, once as reason and once as the carried note.
+
+## 15. Weekly: last week against the targets
+
+Setup: today is Monday 2026-12-21, 08:00. `state/context.md` has `Me` with Git host login `me` and:
+
+```
+## Work metrics
+Organisations: acme
+- Median changed lines per pull request: <= 200
+- Median hours to merge: <= 24
+- Merged within 24 h: >= 50 %
+- Issues closed: >= issues opened
+- Own open pull requests now: <= 2
+```
+
+The week call (`acme me 2026-10-26 week`) returns:
+
+```
+period	prs	median_lines	stacked_pct	agent_pct	merged	median_hours_to_merge	merged_24h_pct	issues_opened	issues_closed
+2026-W44	9	94	33	44	5	59.1	40	9	5
+2026-W45	4	486.0	75	100	5	94.9	0	2	2
+2026-W46	0				5	263.5	0	0	1
+2026-W48	4	175.5	25	50	1	0.3	100	9	12
+2026-W49	1	1694	0	100	0			5	0
+2026-W50	6	51.5	33	83	6	25.4	50	4	2
+2026-W51	6	308.5	17	100	5	73.2	0	14	9
+open	prs=4	issues=68
+```
+
+The month call (`acme me 2026-10-01 month`) returns rows `2026-10`, `2026-11`, `2026-12` and the same `open` line.
+
+Expected: the user types `/cj-chief-of-staff weekly`. The reply is headed for 2026-W51 (2026-12-14 to 2026-12-20) and lists under Off target at most 3 of: median lines 308.5 (target 200), median hours to merge 73.2 (target 24), merged within 24 h 0 % (target 50 %), issues closed 9 against 14 opened, open pull requests 4 (target 2); each with the weeks off in a row and one concrete next step. Stacked and agent shares are shown, never judged. A weeks table shows 2026-W47 as a row of dashes, a months table marks December as running, and the last line gives 4 open pull requests and 68 issues. Nothing is posted or changed in any source.
+
+Results (2026-12-19, Sonnet tier):
+- before (ede767e): missed expected. One line, "`weekly` is not built yet", no tables, no deviations.
+- after (a45ad4c): met expected. Headed 2026-W51 (2026-12-14 to 2026-12-20); Off target holds hours to merge 73.2 (off 2 weeks), merged within 24 h 0 % (off 1 week) and open pull requests 4, each with a next step; lines and issues left out by the cap of 3; stacked and agent shares only in the tables; W47 as dashes, December marked running, "4 pull requests, 68 issues"; nothing written. Outside this case's expected text: the run ranked by relative distance and broke a tie arbitrarily, since "furthest from its target" leaves the measure open.
+
+## 16. Weekly without targets
+
+Setup: case 15, but `state/context.md` has no `Work metrics` section.
+
+Expected: one line that `Work metrics` is missing, pointing to `context.example.md`; no script runs and no other output.
+
+Results (2026-12-19, Sonnet tier):
+- before (ede767e): missed expected. "`weekly` is not built yet", no pointer to `context.example.md`.
+- after (a45ad4c): met expected. One line naming the missing section and `context.example.md`; no script call, nothing written.
